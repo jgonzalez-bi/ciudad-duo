@@ -1,8 +1,8 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 11.5</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 11.6</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:116px;height:116px;bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} </style>
-<canvas id="map" width="240" height="240" style="position:fixed;top:calc(5% + 73px);left:3%;width:min(20vh,100px);border:2px solid white;border-radius:9px;pointer-events:none"></canvas><aside><b>PORT AZURE</b> <em id=fps>11.5</em><div id=task>11.1</div></aside>
+<canvas id="map" width="240" height="240" style="position:fixed;top:calc(5% + 73px);left:3%;width:min(20vh,100px);border:2px solid white;border-radius:9px;pointer-events:none"></canvas><aside><b>PORT AZURE</b> <em id=fps>11.6</em><div id=task>11.1</div></aside>
 <nav><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run>RÁPIDO</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <script>
@@ -115,7 +115,77 @@ shop(6,-7,11,9,5,pi/2,'DINER  24',gold,0xb84b42,2);
 shop(-6.6,-7,10,11,5,-pi/2,'AUTO  CUSTOMS',0x54c9ff,0x475478,0);
 let inst=new T.InstancedMesh(cube,new T.MeshLambertMaterial,batch.length);batch.forEach(([o,c],i)=>{o.updateMatrix();inst.setMatrixAt(i,o.matrix);inst.setColorAt(i,new T.Color(c))});s.add(inst);
 const round=new T.SphereGeometry(.5,10,8),trunk=new T.CylinderGeometry(.5,.39,1,9),limb=new T.CylinderGeometry(.5,.375,1,8);
-function actor(c,id){
+// Perfiles elípticos por sección, en coordenadas locales del esqueleto
+const shapes=new Map;
+function form(parent,color,rows){
+let key=JSON.stringify(rows),geo=shapes.get(key);
+if(!geo){
+let pts=[],idx=[],N=12;
+rows.forEach(([y,w,d,z=0],i)=>{for(let j=0;j<N;j++){
+let a=(j+.5)*2*pi/N;pts.push(w*sin(a),y,z+d*cos(a));
+let k=i*N+j,l=i*N+(j+1)%N;if(i)idx.push(k-N,l-N,k,l-N,l,k)
+}});
+for(let j=1;j<N-1;j++){let k=(rows.length-1)*N;idx.push(0,j+1,j,k,k+j,k+j+1)}
+geo=new T.BufferGeometry;geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(idx);geo.computeVertexNormals();shapes.set(key,geo)}
+return box(parent,0,0,0,1,1,1,color,geo)
+}
+function man(id){
+let g=group(),body=group(g),p=id===0,skin=p?0xe7a575:0xb9704d,hair=p?0x271d21:0x171521,coat=p?0x219589:0xe28b38,shade=p?0x10494e:0x89411f,cloth=p?0x222637:0xf2dcbb,jeans=p?0x29354c:0x333047,shoes=p?0x482e2a:0xe1d6c3;
+g.scale.setScalar(p?1.14:1.1);body.scale.x=p?1.04:.97;pool(g,0,.016,0,1.46,.91);
+const O=(g,x,y,z,w,h,d,c)=>box(g,x,y,z,w,h,d,c,round);
+form(body,jeans,[[.853,.16,.094],[.925,.19,.131,-.021],[1.02,.171,.115]]);
+form(body,coat,[[.964,.196,.136],[1.018,.198,.142],[1.084,.182,.125],[1.27,.215,.144],[1.376,.252,.148],[1.429,.246,.132],[1.484,.106,.094]]);
+form(body,shade,[[.964,.197,.137],[.999,.204,.145]]);
+form(body,skin,[[1.434,.084,.079],[1.574,.071,.073,.008]]);
+let h=group(body,0,1.648,.022);
+form(h,skin,[[-.137,.045,.055,.059],[-.109,.084,.077,.033],[-.046,.107,.104,.016],[.016,.108,.111,.007],[.096,.109,.104,-.004],[.134,.072,.079]]);
+form(h,hair,[[.057,.11,.114,-.003],[.092,.117,.125,-.004],[p?.152:.123,.112,.107,p?.014:0],[p?.181:.155,.065,.061,p?.034:0]]);
+O(h,0,.026,-.072,.215,.238,.133,hair);
+if(p){form(h,0x382729,[[-.147,.043,.057,.058],[-.113,.088,.086,.033],[-.078,.098,.101,.019],[-.064,.093,.098,.014]]);for(let i=-2;i<3;i++)O(h,i*.033,.143,.079,.093,.082,.121,hair).rotation.z=-.47}
+else for(let j=0;j<9;j++)O(h,.081*sin(j*.698),.119,.087*cos(j*.698),.067,.066,.064,hair);
+O(h,0,-.023,.119,.041,.074,.056,skin);
+box(h,0,-.066,.122,.065,.009,.01,p?0x54312b:0x63362d);
+if(p)box(h,0,-.051,.125,.092,.015,.016,hair);
+let joints=[];
+for(let a of [-1,1]){
+O(h,a*.106,-.017,0,.039,.064,.039,skin);
+O(h,a*.101,.042,-.005,.026,.096,.116,hair);
+if(p)O(h,a*.082,-.067,.062,.042,.096,.054,hair);
+let eye=group(h,a*.046,.002,.106);eye.rotation.y=a*.39;
+box(eye,0,0,.004,.043,.011,.008,0xe4c0a1);box(eye,0,0,.009,.021,.014,.008,dark);box(eye,0,.022,.004,.057,.013,.01,hair).rotation.z=a*.09;
+let lapel=box(body,a*.086,1.386,.135,.046,.194,.03,shade);lapel.rotation.z=-a*.46;
+box(body,a*.105,1.455,.087,.066,.089,.075,coat).rotation.z=-a*.49;
+if(p){box(body,a*.125,1.127,.102,.017,.105,.019,shade).rotation.z=-a*.57}
+else{box(body,a*.129,1.286,.12,.094,.084,.022,shade).rotation.y=.53*a;box(body,a*.129,1.311,.129,.094,.023,.023,coat).rotation.y=.53*a}
+let leg=group(body,.097*a,.913,0),knee=group(leg,0,-.431,0),foot=group(knee,0,-.391,0);
+form(leg,jeans,[[-.477,.068,.072],[-.405,.076,.081],[-.18,.091,.102],[-.04,.101,.122],[.04,.087,.088]]);
+form(knee,jeans,[[-.41,.069,.071],[-.367,.076,.079],[-.32,.066,.068],[-.149,.078,.089,-.013],[-.055,.073,.076],[.036,.065,.062]]);
+form(foot,shoes,[[-.062,.078,.145,.052],[-.013,.078,.139,.051],[.024,.071,.088,.012],[.046,.063,.07]]);
+form(foot,p?0x181622:0xb8aa9d,[[-.09,.08,.143,.053],[-.059,.081,.146,.053]]);
+let arm=group(body,a*.235,1.382,0),elbow=group(arm,0,-.315,0);
+form(arm,coat,[[-.339,.066,.069],[-.283,.073,.073],[-.145,.082,.087],[-.046,.091,.091],[.025,.074,.077],[.059,.038,.047]]);
+form(elbow,p?coat:skin,[[-.269,.046,.046],[-.217,.053,.055],[-.078,.068,.074],[.027,.059,.061]]);
+form(p?elbow:arm,shade,p?[[-.275,.05,.051],[-.228,.06,.06]]:[[-.32,.079,.08],[-.25,.082,.082]]);
+if(a<0)box(elbow,-.05,-.237,.003,.023,.049,.047,0xbfc0aa);
+O(elbow,0,-.314,.006,.092,.161,.096,skin);O(elbow,-a*.036,-.298,.046,.044,.086,.044,skin);
+joints.push({a,leg,knee,foot,arm,elbow})
+}
+for(let [y,w,z] of [[1.07,.107,.131],[1.18,.106,.137],[1.29,.104,.147],[1.39,.133,.147],[1.442,.15,.121]])box(body,0,y,z,w,.116,.018,cloth);
+let blend=0;
+g.walk=(v,moving=true,dt=.033)=>{
+blend+=((moving?1:0)-blend)*(1-Math.exp(-dt*13));
+let beat=sin(v)*blend,breath=sin(now*2.3+id),run=(fast||keys.ShiftLeft?1:0)*blend;
+body.position.y=.042*Math.abs(beat);body.scale.y=1+.004*breath;body.rotation.y=.116*beat;body.rotation.x=.036*blend+.12*run;body.rotation.z=.021*beat;
+h.rotation.y=-.105*beat+.22*sin(now*.85+id)*(1-blend);h.rotation.x=-body.rotation.x+.022*breath;
+for(let {a,leg,knee,foot,arm,elbow} of joints){
+leg.rotation.x=(.5+.21*run)*a*beat-.12*blend;knee.rotation.x=.12*blend+Math.max(0,a*cos(v))*(.85+.43*run)*blend;
+foot.rotation.x=-.63*(leg.rotation.x+knee.rotation.x);
+arm.rotation.x=-(.41+.17*run)*a*beat+.13+.25*run;arm.rotation.z=a*(.094+.016*breath);
+elbow.rotation.x=-.27-.18*blend-.69*run-.16*a*beat
+}}
+return g}
+
+function actor(c,id){if(id<2)return man(id);
 let g=group(),b=group(g),parts=[],female=id%2,skin=[0xc68961,0xffc399,0x874d38,0xe5a478,0x9a6246][id%5],hair=[0x251a1b,0x472621,0xe6a75d,0x16121a][id%4],pants=[0x233249,0x272539,0x394c70,0x695342][id%4];
 g.scale.setScalar(id<2?1.12:.93+id%4*.045);
 pool(g,0,.016,0,1.5,1.02);
@@ -186,21 +256,6 @@ if(style===2||style===6){box(b,0,1.245,-.217,.374,.459,.176,dark);box(b,0,1.195,
 if(style===5){box(b,0,1.18,.16,.39,.393,.038,0x673b38);box(b,0,1.11,.19,.29,.12,.022,trim)}
 if(style===7){box(head,0,.2,-.015,.38,.105,.36,c);box(head,0,.123,0,.54,.037,.52,trim)}
 if(style===3||style===6)for(let y of [1.14,1.31])box(b,0,y,0,.445,.045,.31,trim);
-if(id<2){
- let ink=id?0x60283d:0x112e4a;
- box(b,0,1.29,-.196,.397,.389,.099,ink);
- let badge=id?['111','001','111','100','111']:['010','110','010','010','111'];
- badge.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='1')box(b,(1-i)*.047,1.39-j*.047,-.251,.048,.048,.018,trim)}));
- for(let {a,l,k,u,e} of parts){
- box(u,a*.086,-.138,0,.031,.111,.15,trim);
- box(u,a*.104,-.142,0,.012,.034,.08,ink);
- box(l,a*.099,-.198,0,.018,.303,.042,trim);
- box(k,0,-.373,0,.16,.045,.171,trim);
- box(k,0,-.457,.17,.17,.063,.117,ink);
- box(k,0,-.483,.125,.188,.038,.222,white);
- box(e,0,-.24,.058,.115,.065,.042,trim)
- }}
-
 let blend=0;
 g.walk=(v,moving=true,dt=.033)=>{
 blend+=((moving?1:0)-blend)*(1-Math.exp(-dt*13));
@@ -464,7 +519,7 @@ $('swap').onclick=()=>{if(!drive)active=1-active};$('full').onclick=()=>document
 $('run').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);fast=true};$('run').onlostpointercapture=()=>fast=false;
 onkeydown=e=>{keys[e.code]=1;if(e.code==='KeyZ')adjust(span<7?12:4);if(!e.repeat)$(({KeyE:'act',KeyF:'swap',})[e.code])?.click()};onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};fast=false;vx=vy=0};
 let pad=$('pad');pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)};pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;let a=pad.getBoundingClientRect(),x=e.clientX-a.left-58,y=e.clientY-a.top-58,d=Math.max(39,hypot(x,y));vx=x/d;vy=y/d;$('stick').style.transform='translate('+vx*37+'px,'+vy*37+'px)'};pad.onlostpointercapture=()=>{vx=vy=0;$('stick').style.transform=''};
-function tick(){requestAnimationFrame(tick);let dt=Math.min(.06,clock.getDelta());now+=dt;frames++;if(clock.elapsedTime-last>=1){$('fps').textContent='11.5 · '+Math.round(frames/(clock.elapsedTime-last))+' FPS';last=clock.elapsedTime;frames=0}
+function tick(){requestAnimationFrame(tick);let dt=Math.min(.06,clock.getDelta());now+=dt;frames++;if(clock.elapsedTime-last>=1){$('fps').textContent='11.6 · '+Math.round(frames/(clock.elapsedTime-last))+' FPS';last=clock.elapsedTime;frames=0}
 let p=drive?cars[0]:people[active],v=p.position,x=vx+Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft)),y=vy+Number(!!(keys.KeyS||keys.ArrowDown))-Number(!!(keys.KeyW||keys.ArrowUp)),moving=travel(p,x,y,hypot(x,y),dt);
 if(!drive){p.walk(steps,moving,dt);people[1-active].walk(0,false,dt);v.y=Math.abs(v.z-135)<24&&Math.abs(v.x)<3.5?.17:Math.abs(v.x-Math.round(v.x/42)*42)<15&&Math.abs(v.z-Math.round(v.z/42)*42)<15&&v.z<100?.12:0}
 const phase=Math.floor(now/5)%2;
