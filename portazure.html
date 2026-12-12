@@ -1,8 +1,8 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 11.6</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 11.7</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:116px;height:116px;bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} </style>
-<canvas id="map" width="240" height="240" style="position:fixed;top:calc(5% + 73px);left:3%;width:min(20vh,100px);border:2px solid white;border-radius:9px;pointer-events:none"></canvas><aside><b>PORT AZURE</b> <em id=fps>11.6</em><div id=task>11.1</div></aside>
+<canvas id="map" width="240" height="240" style="position:fixed;top:calc(5% + 73px);left:3%;width:min(20vh,100px);border:2px solid white;border-radius:9px;pointer-events:none"></canvas><aside><b>PORT AZURE</b> <em id=fps>11.7</em><div id=task>11.1</div></aside>
 <nav><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run>RÁPIDO</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <script>
@@ -151,8 +151,15 @@ for(let a of [-1,1]){
 O(h,a*.106,-.017,0,.039,.064,.039,skin);
 O(h,a*.101,.042,-.005,.026,.096,.116,hair);
 if(p)O(h,a*.082,-.067,.062,.042,.096,.054,hair);
+O(h,a*.088,-.033,.064,.037,.042,.042,skin);
+O(h,a*.107,-.018,.01,.028,.046,.02,p?0xc07b56:0x8e5338);
 let eye=group(h,a*.046,.002,.106);eye.rotation.y=a*.39;
-box(eye,0,0,.004,.043,.011,.008,0xe4c0a1);box(eye,0,0,.009,.021,.014,.008,dark);box(eye,0,.022,.004,.057,.013,.01,hair).rotation.z=a*.09;
+box(eye,0,0,.004,.043,.011,.008,0xe4c0a1);box(eye,0,0,.009,.021,.014,.008,dark);box(eye,0,.022,.004,.057,.013,.01,hair).rotation.z=a*.13;
+box(eye,-a*.005,.003,.014,.005,.005,.006,white);
+if(!p)O(h,a*.083,-.084,.058,.023,.056,.058,0x533528);
+for(let y of [1.05,1.18,1.31])box(body,a*.065,y,.145,.012,.014,.012,p?0xb0aaa0:0xfdd48e);
+box(body,a*.173,1.033,-.05,.026,.06,.064,shade);
+
 let lapel=box(body,a*.086,1.386,.135,.046,.194,.03,shade);lapel.rotation.z=-a*.46;
 box(body,a*.105,1.455,.087,.066,.089,.075,coat).rotation.z=-a*.49;
 if(p){box(body,a*.125,1.127,.102,.017,.105,.019,shade).rotation.z=-a*.57}
@@ -168,23 +175,61 @@ form(elbow,p?coat:skin,[[-.269,.046,.046],[-.217,.053,.055],[-.078,.068,.074],[.
 form(p?elbow:arm,shade,p?[[-.275,.05,.051],[-.228,.06,.06]]:[[-.32,.079,.08],[-.25,.082,.082]]);
 if(a<0)box(elbow,-.05,-.237,.003,.023,.049,.047,0xbfc0aa);
 O(elbow,0,-.314,.006,.092,.161,.096,skin);O(elbow,-a*.036,-.298,.046,.044,.086,.044,skin);
+for(let t=0;t<3;t++)box(foot,0,.013-t*.011,.053+t*.022,.086,.008,.013,p?0xbd936a:0xfdf6d1);
+box(leg,a*.092,-.175,-.01,.009,.245,.012,0x424555);
+if(a<0){box(elbow,-.054,-.235,0,.019,.056,.055,dark);box(elbow,-.066,-.235,0,.008,.039,.038,0x99b9b6)}
 joints.push({a,leg,knee,foot,arm,elbow})
 }
+if(p){form(body,shade,[[1.43,.125,.1],[1.501,.107,.093],[1.526,.095,.082]]);
+box(body,0,1.367,-.139,.354,.019,.019,shade)}
+else {box(h,0,-.05,.128,.076,.013,.009,0x492922);O(h,0,-.111,.104,.079,.031,.038,0x482b24)}
 for(let [y,w,z] of [[1.07,.107,.131],[1.18,.106,.137],[1.29,.104,.147],[1.39,.133,.147],[1.442,.15,.121]])box(body,0,y,z,w,.116,.018,cloth);
-let blend=0;
-g.walk=(v,moving=true,dt=.033)=>{
-blend+=((moving?1:0)-blend)*(1-Math.exp(-dt*13));
-let beat=sin(v)*blend,breath=sin(now*2.3+id),run=(fast||keys.ShiftLeft?1:0)*blend;
-body.position.y=.042*Math.abs(beat);body.scale.y=1+.004*breath;body.rotation.y=.116*beat;body.rotation.x=.036*blend+.12*run;body.rotation.z=.021*beat;
-h.rotation.y=-.105*beat+.22*sin(now*.85+id)*(1-blend);h.rotation.x=-body.rotation.x+.022*breath;
-for(let {a,leg,knee,foot,arm,elbow} of joints){
-leg.rotation.x=(.5+.21*run)*a*beat-.12*blend;knee.rotation.x=.12*blend+Math.max(0,a*cos(v))*(.85+.43*run)*blend;
-foot.rotation.x=-.63*(leg.rotation.x+knee.rotation.x);
-arm.rotation.x=-(.41+.17*run)*a*beat+.13+.25*run;arm.rotation.z=a*(.094+.016*breath);
-elbow.rotation.x=-.27-.18*blend-.69*run-.16*a*beat
+return gait(g,body,h,joints,id,true)}
+function gait(g,body,head,parts,id,hero){
+let px,pz,lastYaw,phase=0,rate=0,run=0,rest=1;
+const A=hero?.431:.43,B=hero?.391:.413,sole=hero?.09:.097,scale=g.scale.z;
+for(let q of parts){
+ if(!hero){q.leg=q.l;q.knee=q.k;q.arm=q.u;q.elbow=q.e;q.foot=group(q.k,0,-B,0);
+ for(let shoe of q.k.children.slice(1,-1)){shoe.position.y+=B;q.foot.add(shoe)}}
+ q.offset=q.leg.position.x*body.scale.x;g.add(q.leg);q.leg.position.x=q.offset
+}
+g.legs=parts;
+g.walk=(_,moving=true,dt=.033)=>{
+let {x,z}=g.position,yaw=g.rotation.y,dx=x-px,dz=z-pz,ds=hypot(dx,dz)/scale;
+let reset=!Number.isFinite(ds)||ds>.55||Math.abs(wrap(yaw-lastYaw))>1;
+if(reset){ds=0;phase=0;rest=1;rate=0;for(let q of parts)q.set=false}
+px=x;pz=z;lastYaw=yaw;
+let speed=ds/Math.max(.001,dt);
+rate+=(Math.min(1,speed*1.8)-rate)*(1-Math.exp(-dt*19));
+run+=(clamp((speed-2.25)/1.8,0,1)-run)*(1-Math.exp(-dt*9));
+let stride=.54+.11*Math.min(1,speed/2)+.15*run;
+phase=(phase+ds/(2*stride))%1;
+rest=ds>.0001?0:Math.min(1,rest+dt*5);
+let strength=1-rest,beat=cos(phase*2*pi)*rate,breath=sin(now*2.35+id);
+let height=A+B+sole-.018-(.066+.05*run)*strength*(.5+.5*cos(4*pi*phase))-.023*run;
+let sway=sin(phase*2*pi)*rate*.026;
+body.position.set(sway,height-(hero?.913:.935)+.004*breath,0);
+body.rotation.y=-.104*beat;body.rotation.x=.035*rate+.074*run;body.rotation.z=-.017*beat;
+head.rotation.y=.1*beat+.2*sin(now*.8+id)*(1-rate);head.rotation.x=-body.rotation.x+.02*breath;
+for(let q of parts){
+let {a,leg,knee,foot,arm,elbow,offset}=q;
+let t=(phase+(a<0?.5:0))%1,u=Math.max(0,2*t-1),lift=sin(pi*u)**2*strength,reach=stride*.5;
+let forward=t<.5?reach-stride*2*t:reach*(2*u-1-.637*sin(2*pi*u));
+let side=offset*.91,cs=cos(yaw),sn=sin(yaw);
+let tx=x+scale*(side*cs+forward*sn),tz=z+scale*(forward*cs-side*sn);
+if(!q.set||t>=.5||q.prev>=.5){q.fx=tx;q.fz=tz;q.set=true}
+q.prev=t;
+if(rest>0){let ease=rest*rest*(3-2*rest);q.fx+=(x+scale*side*cs-q.fx)*ease;q.fz+=(z-scale*side*sn-q.fz)*ease}
+let X=((q.fx-x)*cs-(q.fz-z)*sn)/scale-offset-sway,Z=((q.fx-x)*sn+(q.fz-z)*cs)/scale;
+let Y=height-sole-lift*(.135+.115*run),down=hypot(X,Y),D=clamp(hypot(down,Z),.21,A+B-.00001);
+leg.position.set(offset+sway,height,0);
+leg.rotation.order='ZXY';leg.rotation.z=Math.atan2(X,Y);
+leg.rotation.x=-Math.atan2(Z,down)-Math.acos(clamp((D*D+A*A-B*B)/(2*A*D),-1,1));
+knee.rotation.x=Math.acos(clamp((D*D-A*A-B*B)/(2*A*B),-1,1));
+foot.rotation.order='XYZ';foot.rotation.x=-leg.rotation.x-knee.rotation.x+lift*(.28+.25*run);foot.rotation.z=-leg.rotation.z;
+arm.rotation.x=(.42+.22*run)*a*beat+.14+.22*run;arm.rotation.z=a*(.096+.016*breath);elbow.rotation.x=-.27-.22*rate-.7*run-.15*a*beat
 }}
 return g}
-
 function actor(c,id){if(id<2)return man(id);
 let g=group(),b=group(g),parts=[],female=id%2,skin=[0xc68961,0xffc399,0x874d38,0xe5a478,0x9a6246][id%5],hair=[0x251a1b,0x472621,0xe6a75d,0x16121a][id%4],pants=[0x233249,0x272539,0x394c70,0x695342][id%4];
 g.scale.setScalar(id<2?1.12:.93+id%4*.045);
@@ -256,20 +301,7 @@ if(style===2||style===6){box(b,0,1.245,-.217,.374,.459,.176,dark);box(b,0,1.195,
 if(style===5){box(b,0,1.18,.16,.39,.393,.038,0x673b38);box(b,0,1.11,.19,.29,.12,.022,trim)}
 if(style===7){box(head,0,.2,-.015,.38,.105,.36,c);box(head,0,.123,0,.54,.037,.52,trim)}
 if(style===3||style===6)for(let y of [1.14,1.31])box(b,0,y,0,.445,.045,.31,trim);
-let blend=0;
-g.walk=(v,moving=true,dt=.033)=>{
-blend+=((moving?1:0)-blend)*(1-Math.exp(-dt*13));
-let beat=sin(v)*blend,breath=sin(now*2.35+id);
-if(pony)pony.rotation.x=.17*beat+.05*breath; b.scale.y=1+.005*breath;b.position.y=.048*Math.abs(beat);
-b.rotation.y=.15*beat;b.rotation.x=.065*blend;
-head.rotation.y=-.13*beat+.21*sin(now*.96+id)*(1-blend);
-head.rotation.x=-.064*blend+.025*breath;
-for(let {a,l,k,u,e} of parts){
-l.rotation.x=.55*a*beat-.1*blend;k.rotation.x=.13*blend+Math.max(0,a*cos(v))*.95*blend;
-u.rotation.x=-.48*a*beat+.12;u.rotation.z=a*(.075+.02*breath);
-e.rotation.x=-.28-.31*blend-.17*a*beat
-}}
-return g}
+return gait(g,b,head,parts,id,false)}
 const tireGeo=new T.CylinderGeometry(.4,.4,1,12),rimGeo=new T.CylinderGeometry(.22,.22,1,12);
 function car(i){
 let g=group(),k=i%6,sport=k===0,van=k===1,taxi=k===2,truck=k===3,compact=k===4,suv=k===5;
@@ -495,14 +527,14 @@ let gas=clamp(-y,-1,1);
 velocity+=((gas>0?gas*(fast||keys.ShiftLeft?16:10):gas*5)-velocity)*(1-Math.exp(-dt*(gas?3:5)));
 p.rotation.y-=clamp(x,-1,1)*dt*2.05*clamp(velocity/3,-1,1)
 }else{
-velocity=0;if(move)p.rotation.y+=wrap(Math.atan2(x,y)+yaw-p.rotation.y)*(1-Math.exp(-dt*19))
+velocity=0;if(move){let delta=wrap(Math.atan2(x,y)+yaw-p.rotation.y);p.rotation.y+=clamp(delta,-dt*10,dt*10);mag*=Math.max(0,cos(delta))}
 }
-let ds=drive?velocity*dt:move?dt*(fast||keys.ShiftLeft?6:3.1)*Math.min(mag,1):0,a=drive?p.rotation.y:Math.atan2(x,y)+yaw,m=drive?2:.34,ox=v.x,oz=v.z;
+let ds=drive?velocity*dt:move?dt*(fast||keys.ShiftLeft?4.65:2.05)*Math.min(mag,1):0,a=p.rotation.y,m=drive?2:.34,ox=v.x,oz=v.z;
 if(safe(v.x+sin(a)*ds,v.z,m))v.x+=sin(a)*ds;
 if(safe(v.x,v.z+cos(a)*ds,m))v.z+=cos(a)*ds;
 let actual=hypot(ox-v.x,oz-v.z);
 if(drive)p.spin(actual*Math.sign(velocity),-.38*clamp(x,-1,1));if(drive&&actual<.2*Math.abs(ds))velocity*=.25;
-steps+=actual*(fast?3.1:4.2);
+
 camera(dt,p,actual>.001);
 return actual>.001
 }
@@ -519,13 +551,13 @@ $('swap').onclick=()=>{if(!drive)active=1-active};$('full').onclick=()=>document
 $('run').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);fast=true};$('run').onlostpointercapture=()=>fast=false;
 onkeydown=e=>{keys[e.code]=1;if(e.code==='KeyZ')adjust(span<7?12:4);if(!e.repeat)$(({KeyE:'act',KeyF:'swap',})[e.code])?.click()};onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};fast=false;vx=vy=0};
 let pad=$('pad');pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)};pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;let a=pad.getBoundingClientRect(),x=e.clientX-a.left-58,y=e.clientY-a.top-58,d=Math.max(39,hypot(x,y));vx=x/d;vy=y/d;$('stick').style.transform='translate('+vx*37+'px,'+vy*37+'px)'};pad.onlostpointercapture=()=>{vx=vy=0;$('stick').style.transform=''};
-function tick(){requestAnimationFrame(tick);let dt=Math.min(.06,clock.getDelta());now+=dt;frames++;if(clock.elapsedTime-last>=1){$('fps').textContent='11.6 · '+Math.round(frames/(clock.elapsedTime-last))+' FPS';last=clock.elapsedTime;frames=0}
+function tick(){requestAnimationFrame(tick);let dt=Math.min(.06,clock.getDelta());now+=dt;frames++;if(clock.elapsedTime-last>=1){$('fps').textContent='11.7 · '+Math.round(frames/(clock.elapsedTime-last))+' FPS';last=clock.elapsedTime;frames=0}
 let p=drive?cars[0]:people[active],v=p.position,x=vx+Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft)),y=vy+Number(!!(keys.KeyS||keys.ArrowDown))-Number(!!(keys.KeyW||keys.ArrowUp)),moving=travel(p,x,y,hypot(x,y),dt);
 if(!drive){p.walk(steps,moving,dt);people[1-active].walk(0,false,dt);v.y=Math.abs(v.z-135)<24&&Math.abs(v.x)<3.5?.17:Math.abs(v.x-Math.round(v.x/42)*42)<15&&Math.abs(v.z-Math.round(v.z/42)*42)<15&&v.z<100?.12:0}
 const phase=Math.floor(now/5)%2;
 for(let [g,k,b] of signals)b.material=mats[k%2===phase?mint:pink]??=new T.MeshLambertMaterial({color:k%2===phase?mint:pink});
 let near=lots.slice().sort((a,b)=>hypot(a.x-v.x,a.y-v.z)-hypot(b.x-v.x,b.y-v.z));
-npcs.forEach((o,i)=>{let l=lots[Math.floor(i/3)];route(o,now*(1.15+i%3*.19)+i*34.8+14,13.1,l,.12);for(let q of people)if(q.visible&&distance(q,o)<.68){let d=.7-distance(q,o);o.position.x+=cos(o.rotation.y)*d;o.position.z-=sin(o.rotation.y)*d}if(hypot(l.x-v.x,l.y-v.z)<52)o.walk(now*5+i)});
+npcs.forEach((o,i)=>{let l=lots[Math.floor(i/3)];route(o,now*(1.15+i%3*.19)+i*34.8+14,13.1,l,.12);for(let q of people)if(q.visible&&distance(q,o)<.68){let d=.7-distance(q,o);o.position.x+=cos(o.rotation.y)*d;o.position.z-=sin(o.rotation.y)*d}if(hypot(l.x-v.x,l.y-v.z)<52)o.walk(0,true,dt)});
 cars.slice(1).forEach((o,i)=>{let old=o.t,t=o.t%36,k=Math.floor(o.t/36)%4;if(!(t>=26&&t<27&&k%2!==phase))o.t+=dt*(5+i%4);o.spin(o.t-old,t>33||t<3?.29:0);route(o,o.t,18,lots[i],0)});
 
 for(let g of packed)if(!people.includes(g)&&g!==cars[0])g.visible=hypot(g.position.x-v.x,g.position.z-v.z)<(view>18?60:39);
