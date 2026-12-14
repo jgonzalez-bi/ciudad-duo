@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 23.5</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 23.6</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:116px;height:116px;bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v23.5</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v23.6</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -3070,6 +3070,9 @@ function build173(){
  const B=(...args)=>box(hall,...args),unit=(x,z,w,d,h,c)=>{B(x,h/2,z,w,h,d,c);n.walls.push([x,z,w,d])};
  function led(g,x,y,z,w,h,d,c){let m=box(g,x,y,z,w,h,d,c);m.material=new T.MeshBasicMaterial({color:c});return m}
  const F=(...args)=>box(front,...args);
+ for(let a of [-1,1]){
+ F(a*3.38,1.6,.09,4.24,3.2,.3,k);F(a*1.31,1.46,.19,.15,2.92,.46,k);led(front,a*1.3,1.44,.43,.058,2.88,.04,t)}
+ F(0,2.94,.12,2.6,.59,.38,k);led(front,0,2.72,.33,2.48,.052,.04,p);
  F(0,4.16,.51,10.9,1.94,.26,k);
  label(front,'N  E  O  N',0,4.38,.69,7.9,1.42,'#ff58c7');label(front,'S O U N D    C L U B',0,3.69,.7,4,.39,'#55fff9');
  for(let a of [-1,1]){
@@ -3080,7 +3083,7 @@ function build173(){
  blocks.push([6+a*1.47,12.56,.13,2.14]);
  }
  box(street,6,.025,12.65,2.8,.04,3.34,r);pool(street,6,.06,12.23,6,4,p,.65);
- for(let a of [-1,1]){let m=group(s,6+a*.62,.14,11);n['door'+a]=m;box(m,0,1.29,0,1.25,2.63,.09,k);led(m,-a*.56,1.31,.06,.045,2.51,.03,t)}
+ for(let a of [-1,1]){let m=group(s,6+a*.62,.14,11.08);n['door'+a]=m;box(m,0,1.29,0,1.25,2.63,.09,k);led(m,-a*.56,1.31,.06,.045,2.51,.03,t)}
  B(6,-.07,5.5,11,.14,11,k);B(6,1.94,.08,11,3.88,.13,k);
  for(let a of [-1,1]){B(6+a*5.44,.6,5.5,.12,1.2,11,k);led(hall,6+a*5.44,1.21,5.5,.13,.045,11,p);
  B(6+a*3.42,.24,10.94,4.16,.48,.12,k);led(hall,6+a*3.42,.49,10.94,4.16,.035,.13,t)}
@@ -3140,14 +3143,13 @@ function dance173(o,i,t){
  if(o.rig){o.rig.position.y=.06*bob;o.rig.position.x=.08*cos(phase*.5)}
 }
 function night173(v,dt){
- let n=neon173,inner=!drive&&in173(v),approach=!drive&&Math.abs(v.x-6)<1.9&&Math.abs(v.z-11)<1.74;
+ let n=neon173,inner=!drive&&in173(v),approach=!drive&&Math.abs(v.x-6)<1.9&&Math.abs(v.z-11)<3.55;
  let inside=inner||approach,near=hypot(v.x-6,v.z-11)<23;
- n.hall.visible=inside;n.front.visible=n.shell.visible&&!inside&&!n.shell.faded;
- if(inside)n.shell.visible=false;
+ n.hall.visible=inside||near&&exterior232(n.hall);n.front.visible=inside||exterior232(n.front);
  let t=(n.beat===undefined||n.beat===null?now:now+n.beat)*2*pi/.492;
  if(near)n.clock+=dt;
- n.door=clamp(n.door+(n.line[0].going&&n.line[0].position.z<12.7||approach||inner&&v.z>9.1?1:-1)*dt*5,0,1);
- for(let a of [-1,1]){let m=n['door'+a];m.visible=inside;m.position.x=6+a*(.62+1.24*n.door)}
+ n.door=clamp(n.door+(n.line[0].going&&n.line[0].position.z<12.7||approach||inner&&v.z>7.55?1:-1)*dt*5,0,1);
+ for(let a of [-1,1]){let m=n['door'+a];m.visible=n.front.visible;m.position.x=6+a*(.62+1.24*n.door)}
  n.ball.visible=inside;n.ball.rotation.y=now;
  n.beams.forEach((g,i)=>{g.visible=inside;g.rotation.y=sin(t*.125+i*2)*.51;g.rotation.x=.49+.13*sin(t*.25+i)});
  if(inside)n.tiles.forEach((m,i)=>m.material.color.setHSL((.72+.15*sin(i*.38+t*.21)+.08*cos(t*.25)),.89,.14+.13*(1+sin(i*1.9+t))));
@@ -3341,7 +3343,7 @@ function tick183(v,dt){
  p.outer.visible=exterior232(p.outer);
  p.hall.visible=inside||exterior232(p.hall);
  p.yard.visible=exterior232(p.yard);
- p.open=clamp(p.open+(close<2.49&&!drive?1:-1)*dt*3.6,0,1);
+ p.open=clamp(p.open+(close<3.7&&!drive?1:-1)*dt*3.6,0,1);
  p.doors.forEach((d,i)=>{d.visible=p.outer.visible;d.position.x=37+(i?1:-1)*(.77+1.45*p.open)});
  for(let o of p.staff){
  let j=o.pdJob,t=now+o.home183.x;
@@ -3395,7 +3397,9 @@ function make184(){
  return o
  }
  // Porcelain, chrome and illuminated marquee
- b(0,1.99,-2.5,20,4,13,berry);b(0,4,-2.5,20.65,.32,13.6,steel);
+ b(0,3.48,4,20,.91,.24,berry);
+ for(let a of [-1,1]){b(a*9.98,1.94,-2.5,.13,3.88,13,berry);b(a*5.78,1.55,3.98,8.44,3.1,.12,berry);b(a*1.58,1.55,4.12,.11,3.1,.31,cream)}
+ b(0,4,-2.5,20.65,.32,13.6,steel);
  for(let z of [-8.7,3.75])b(0,4.29,z,20.2,.31,.22,red);
  for(let x of [-9.93,9.93]){b(x,4.29,-2.5,.22,.31,12.7,red);
  for(let i=0;i<7;i++){b(x,1.95,-7.8+i*1.76,.24,2.3,1.62,0x244e60);b(x,2.96,-7.8+i*1.76,.26,.075,1.61,light)}
@@ -3497,10 +3501,8 @@ menu184.onclick=e=>{
 };
 function tick184(v,dt){
  const d=diner184,near=Math.abs(v.x-42)<34&&Math.abs(v.z-84)<33,inside=!drive&&in184(v);
- let behind=false;
- if(near&&!inside)for(let t=.2;t<Math.min(8,hypot(lens202().position.x-v.x,lens202().position.z-v.z));t+=.38)if(in184({x:v.x+t*sin(yaw),z:v.z+t*cos(yaw)})){behind=true;break}
- d.ext.visible=exterior232(d.ext)&&!inside&&!behind;d.patio.visible=exterior232(d.patio);d.room.visible=inside||behind;
- const at=near&&!drive&&hypot(v.x-42,v.z-88)<2.28;
+ d.ext.visible=exterior232(d.ext)||inside;d.patio.visible=exterior232(d.patio);d.room.visible=inside||near&&exterior232(d.room);
+ const at=near&&!drive&&hypot(v.x-42,v.z-88)<3.65;
  if(at&&!d.slide)sound150.event('diner',v);
  d.slide=clamp(d.slide+dt*(at?3:-3),0,1);
  d.panels.forEach((g,i)=>{g.visible=d.ext.visible||d.room.visible;g.position.x=42+(i?1:-1)*(.78+d.slide*1.52)});
@@ -3578,8 +3580,8 @@ function make185(){
  function cross(g,x,y,z,k){box(g,x,y,z,k,.32*k,.092,red);box(g,x,y,z,.32*k,k,.1,red)}
  function dyn(x,y,z){let o=group(s,84+x,.12+y,-42+z);M.dyn.push(o);return o}
  for(let [x,z,w,d,h] of [[0,-4.5,20,11,9.98],[0,5.5,10,9,10.56]]){
- B(x,h/2,z,w,h,d,white);
- for(let i=0;i<3;i++){
+ B(x,(h+6.66)/2,z,w,h-6.66,d,white);
+ for(let i=2;i<3;i++){
  let y=1.76+i*3.23;
  B(x,y,z,w+.12,2.1,d+.14,glass);
  for(let k=0;k<w;k+=2){
@@ -3592,7 +3594,7 @@ function make185(){
  }
  B(x,h,z,w+.46,.32,d+.41,white);B(x,h+.17,z,w-.33,.095,d-.33,steel)
  }
- B(0,6.02,10.24,3.18,8.29,.38,navy);cross(r,0,8.23,10.5,2.18);
+ B(0,6.64,10.24,3.18,7.02,.38,navy);cross(r,0,8.23,10.5,2.18);
  B(0,4.16,10.5,10.33,1.48,.45,blue);L('PORT AZURE',0,4.43,10.76,8.31,.93);L('M E D I C A L   C E N T E R',0,3.84,10.76,7.55,.51,'#a4fff3');
  B(0,3.22,11.1,10.7,.32,2.6,white);B(0,3.06,12.37,10.4,.11,.08,sky);
  for(let a of [-1,1]){B(a*4.59,1.58,11.87,.27,3.16,.32,steel);B(a*1.69,1.55,10.26,.21,3.11,.27,white)}
@@ -3826,9 +3828,8 @@ function cut186(v,dt,visible,f){
 function tick185(v,dt){
  if(!drive&&people[active].hidden185){people[active].visible=true;people[active].hidden185=false}
  let M=med185,near=hypot(v.x-84,v.z+42)<38,inside=!drive&&in185(v),floor=inside&&v.y>1.87?1:0;
- let hide=inside;
- if(!hide&&near)for(let j=.21;j<Math.min(8,hypot(lens202().position.x-v.x,lens202().position.z-v.z));j+=.36)if(in185({x:v.x+j*sin(yaw),z:v.z+j*cos(yaw)})){hide=true;break}
- M.shell.visible=exterior232(M.shell)&&!hide;M.yard.visible=exterior232(M.yard);
+ let hide=inside||near&&(hypot(v.x-84,v.z+32)<12||hypot(v.x-94,v.z+44)<12);
+ M.shell.visible=exterior232(M.shell)||inside;M.yard.visible=exterior232(M.yard);
  let want=inside&&!ride171&&Math.abs(v.x-84)<1.72&&v.z< -46.85;
  open193=clamp(open193+dt*(want?2.25:-2.65),0,1);
  for(let {g,f,a} of doors193){g.visible=hide&&floor===f;g.position.x=84+a*(.8+1.55*open193);}
@@ -3837,7 +3838,7 @@ function tick185(v,dt){
  cab227.visible=!!ride171?.med&&open193<=.01;
  if(cab227.visible){cab227.position.set(84,v.y,-50.41);for(let g of M.rooms)g.visible=false;for(let {g} of doors193)g.visible=false;for(let {g} of partitions186)g.visible=false;for(let g of lids226.get(8))g.visible=false}
  M.rooms.forEach(g=>g.beam193.visible=g.visible&&(!lift185(v)||!!ride171));
- M.slides.forEach((k,i)=>{let d=i?hypot(v.x-94,v.z+44):hypot(v.x-84,v.z+32);M.slides[i]=clamp(k+(d<2.34&&!drive&&!floor?1:-1)*dt*3,0,1)});
+ M.slides.forEach((k,i)=>{let d=i?hypot(v.x-94,v.z+44):hypot(v.x-84,v.z+32);M.slides[i]=clamp(k+(d<3.55&&!drive&&!floor?1:-1)*dt*3,0,1)});
  for(let {o,a,side} of M.panels){o.visible=M.shell.visible||inside&&!floor;o.position[side?'z':'x']=(side?-44:84)+a*(.76+1.49*M.slides[side])}
  M.lights.forEach((g,i)=>{g.parent.visible=true;g.material.opacity=(i%2===Math.floor(now*2.7)%2)?.85:.07});
  M.carts[0].visible=near;M.carts[1].visible=M.rooms[0].visible;
@@ -4620,18 +4621,18 @@ function ceiling226(id,x,z,w,d,y,h,color,glow){
  edge(x,z+a*(d/2-.05),w,false,a===(id===2?-1:1)?gap:0,rise)
  }}
  for(let i=-1;i<=1;i++)for(let j of [-1,1]){
- let m=tile(i*w*.295,-.026,j*d*.235,1.55,.06,.38,glow);
+ if(id===8&&i&&j>0)continue;let m=tile(i*w*.295,-.026,j*d*.235,1.55,.06,.38,glow);
  m.material=new T.MeshBasicMaterial({color:glow})
  }
- g.updateMatrixWorld(true)
+ g.updateMatrixWorld(true);g.bounds236=new T.Box3().setFromObject(g)
 }
-ceiling226(2,42,-48,18.12,9.14,3.96,1.65,0x263541,0xffdf9e);
-ceiling226(3,42,1,20.14,12.14,4.22,2.22,0x24142d,0xf857ba);
+ceiling226(2,42,-48,18,9,3.96,1.65,0x263541,0xffdf9e);
+ceiling226(3,42,1,20,12,4.22,2.22,0x24142d,0xf857ba);
 ceiling226(4,-42,36.36,22.1,10.2,3.95,1.83,0xb6b8ad,0xfffce4);
 ceiling226(8,84,-42,20.4,20.4,3.42,1.32,0xb1c2ca,0xcfffff);
 ceiling226(8,84,-42,20.4,20.4,6.78,1.32,0xb1c2ca,0xcfffff);
 ceiling226(1,6,5.5,11.12,11.12,4.4,2.26,0x241730,0xac52ff);
-ceiling226(7,42,81.5,20.3,13.4,4,1.96,0x593325,0xffce84);
+ceiling226(7,42,81.5,19.96,12.96,4,1.96,0x593325,0xffce84);
 ceiling226(9,0,-79,15.4,10.3,3.86,1.82,0x303947,0xf6e4bf);
 
 ceiling226(10,-90.3,34.85,10.9,8.95,4.15,1.98,0x454854,0xffcb71);
@@ -4641,16 +4642,17 @@ let close226=false,range226=2.95,pitch226=.23,cut226=0;
 const blend234=chase224.clone(),start234=chase224.clone();
 let last234=null,time234=1;
 function lens202(){return first202()?eyes202:close226||street224?blend234:cam}
+let offset236=new T.Vector3(),moving236=false;
 function smooth234(dt,v){
  let dest=close226?room226:street224?chase224:null;
  if(!dest){last234=null;return}
  if(last234!==dest){
  time234=last234&&blend234.position.distanceTo(dest.position)<12?0:1;
- start234.copy(blend234);last234=dest
+ start234.copy(blend234);offset236.copy(start234.position).sub(v);last234=dest
  }
  time234=Math.min(1,time234+dt/.52);
  let k=time234*time234*(3-2*time234);
- blend234.position.lerpVectors(start234.position,dest.position,k);
+ blend234.position.copy(v).add(offset236).lerp(dest.position,k);
  blend234.quaternion.slerpQuaternions(start234.quaternion,dest.quaternion,k);
  blend234.aspect=dest.aspect;blend234.fov=start234.fov+(dest.fov-start234.fov)*k;
  blend234.near=dest.near;blend234.updateProjectionMatrix();blend234.updateMatrixWorld()
@@ -4671,7 +4673,7 @@ function roomCamera226(dt,v){
  // Keep the lens within the two wings except through the open doors.
  for(let t=.08;t<=d+.1;t+=.08){
  let X=x+a*t,Z=z+b*t;
- if(Math.abs(X-37)<1.26&&Z> -73.25&&pd183.open>.55){d=Math.min(d,Math.max(.14,t-.1)+(d-t+.1)*clamp((2.55-hypot(v.x-37,v.z+73))/1.8,0,1));break}
+ if(Z>=-73.27&&b>.01&&Math.abs(x+a*(-73-z)/b-37)<1.23&&pd183.open>.45)break;
  if(X<32.26||X>51.74||Z< -83.74||Z> -73.26||(X>41.74&&Z> -79.26)){
  d=Math.min(d,Math.max(.14,t-.1));break
  }}
@@ -4684,7 +4686,7 @@ function roomCamera226(dt,v){
  let wallDist=Math.max(.12,(half-.25-Math.sign(dir)*offset)/Math.abs(dir));
  let door=({1:[6,11],2:[42,-52.5],3:[42,7],4:[-42,41.4],7:[42,88],8:[84,-32],9:[0,-74],10:[-90.3,39],11:[-12,-7]})[zone225];
  let through=door&&hypot(x+a*wallDist-door[0],z+b*wallDist-door[1])<.88;
- let ease=through?clamp((1.95-hypot(x-door[0],z-door[1]))/1.65,0,1):0;
+ let ease=through?1:0;
  d=Math.min(d,wallDist+Math.max(0,d-wallDist)*ease)
  }
  }}
@@ -4722,9 +4724,9 @@ function track224(dt,p,v,spd){
  room226.position.set(84,v.y+1.62,-47.94);room226.near=1.08;room226.fov=65;room226.updateProjectionMatrix();room226.lookAt(84,v.y+1,-50.47);room226.updateMatrixWorld()
  }
  close226=!!inside;
- for(let [id,list] of lids226)for(let i=0;i<list.length;i++)list[i].visible=close226&&zone225===id&&(id!==8||i===Number(v.y>1.87));
+ for(let [id,list] of lids226)for(let i=0;i<list.length;i++)list[i].visible=(close226&&zone225===id&&(id!==8||i===Number(v.y>1.87)))||(!close226||zone225!==id)&&hypot(v.x-list[i].position.x,v.z-list[i].position.z)<115;
  s.fog=fog224;
- if(!street224){focus224.copy(v);return}
+ if(!street224){focus224.copy(v);dist224=range226;return}
  
  let ar=innerWidth/innerHeight,bus=!!on200[active],a=sin(yaw),b=cos(yaw),z=clamp(span/11,.65,1.85);
  chase224.aspect=ar;chase224.fov=56+clamp(spd,0,1)*6+clamp(1.3-ar,0,.7)*22;chase224.updateProjectionMatrix();
@@ -5344,6 +5346,23 @@ box(cab227,0,-.05,0,3.14,.1,3.36,0x314453);
 box(cab227,0,2.91,0,3.14,.1,3.36,0x203548);
 box(cab227,0,2.48,-1.39,1.32,.37,.045,0x122137);
 label(cab227,'PORT AZURE',0,2.48,-1.36,1.26,.28,'#9cfff9');
+// Retain upper stories, remove ground-floor filler and the painted duplicate entrances.
+for(let [cx,cz,half,top] of [[6,5.5,5.5,3.21],[42,-48,4.5,3.55],[42,1,6,3.46],[-42,36.4,5,3.07]]){
+ const g=solid.find(([x,z])=>x===cx&&Math.abs(z-cz)<.01)[4],core=g.children[0],height=core.scale.y;
+ if(cx===42||cx===-42){
+ const width=core.scale.x,gap=cx<0?1.46:1.32;
+ for(let a of [-1,1]){
+ box(g,a*(gap+.08),1.37,half+.16,.17,2.75,.29,cx<0?0x107b68:0xd4a356);
+ box(g,a*(gap+.07),1.38,half+.32,.043,2.7,.05,cx<0?0xe7fff0:0xffe6a3)}
+ box(g,0,2.72,half+.18,gap*2+.34,.14,.36,0x203243)
+ }
+ core.position.y=(height+top)/2;core.scale.y=height-top;g.fixed236=true;
+ for(let m of [...g.children]){
+ if(m===core||!m.isMesh)continue;
+ let {x,y,z}=m.position;
+ if(cx===6&&z>=half-.18&&y<5.1&&y>.1||z>=half-.22&&z<half+.95&&y>0&&y<2.88&&Math.abs(x)<1.51&&m.scale.y!==2.75&&m.scale.y!==2.7&&m.scale.y!==.14)g.remove(m)
+ }
+}
 let packed=[...s.children].filter(g=>g.isGroup&&![...lids226.values()].some(arr=>arr.includes(g)));packed.forEach(pack);
 for(let [geo,arr] of buckets){let mesh=arr.mesh=new T.InstancedMesh(geo,new T.MeshLambertMaterial,arr.length);mesh.frustumCulled=false;s.add(mesh)}
 // Static objects retain their world transforms. Update moving roots only once.
@@ -5406,6 +5425,7 @@ function ground233(g){
  if(dy>0&&dy<.33)g.traverse(o=>{o.matrixWorld.elements[13]+=dy})
 }
 function redraw(){
+for(let list of lids226.values())for(let lid of list)if(lid.visible&&lid.bounds236&&!frustum151.intersectsBox(lid.bounds236))lid.visible=false;
 finish182();
 for(let m of trees){
  let dx=m.position.x-cam.position.x,dz=m.position.z-cam.position.z;
@@ -5508,20 +5528,16 @@ function setup170(){
  u.cuts=u.shell.items.map(([o])=>{let ghost=o.material.clone();ghost.transparent=true;ghost.depthWrite=false;return [o,o.material,ghost]});
  u.trim=u.shell.children.filter(m=>m.material&&!m.material.isMeshLambertMaterial)
 }
+function x236(root,v){return hypot(root.position.x-v.x,root.position.z-v.z)<24}
 function bankView170(v,dt){
  let u=bank170,g=u.shell,x=Math.abs(v.x-42),z=v.z+52.5;
- if(!u.room&&!drive&&x<14&&Math.abs(z)<15)setup170();
+ if(!u.room&&x<16&&Math.abs(z)<17)setup170();
  if(!u.room)return;
  let open=!drive&&(inBank170(v)||city218.allowed(0)&&x<2.2&&Math.abs(z)<3.1);
- if(!open&&!u.fade)return;
- u.fade=open&&inBank170(v)?1:clamp(u.fade+(open?1:-1)*dt*4,0,1);
- let slide=people.some(p=>p.visible&&Math.abs(p.position.x-42)<2.2&&Math.abs(p.position.z+52.5)<2.6);
+ u.root.visible=open||x236(u.root,v);
+ if(!u.root.visible)return;
+ let slide=people.some(p=>p.visible&&Math.abs(p.position.x-42)<2.2&&Math.abs(p.position.z+52.5)<3.45);
  u.slide=clamp(u.slide+(slide?1:-1)*dt*5,0,1);
- u.root.visible=u.fade>0;g.faded=u.root.visible;
- for(let [o,base,ghost] of u.cuts){
- o.visible=u.fade>0&&u.fade<1;o.material=u.fade?ghost:base;ghost.opacity=1-u.fade}
- for(let o of u.trim)o.visible=!u.fade;
- if(!u.fade)return;
  u.panels.forEach((m,i)=>{m.position.x=(i?1:-1)*(.81+1.68*u.slide);m.updateMatrixWorld(true)});
  u.room.frame(dt,null,false)
 }
@@ -5556,18 +5572,13 @@ function setup169(){
 }
 function clubView169(v,dt){
  let u=club169,g=u.shell,x=Math.abs(v.x-42),z=v.z-7;
- if(!u.room&&!drive&&x<14&&Math.abs(z)<15)setup169();
+ if(!u.room&&x<16&&Math.abs(z)<17)setup169();
  if(!u.room)return;
  let open=!drive&&(inClub169(v)||x<2.2&&Math.abs(z)<3.1);
- if(!open&&!u.fade)return;
- u.fade=open&&inClub169(v)?1:clamp(u.fade+(open?1:-1)*dt*4,0,1);
- let slide=people.some(p=>p.visible&&Math.abs(p.position.x-42)<2.2&&Math.abs(p.position.z-7)<2.6);
+ u.root.visible=open||x236(u.root,v);
+ if(!u.root.visible)return;
+ let slide=people.some(p=>p.visible&&Math.abs(p.position.x-42)<2.2&&Math.abs(p.position.z-7)<3.45);
  u.slide=clamp(u.slide+(slide?1:-1)*dt*5,0,1);
- u.root.visible=u.fade>0;g.faded=u.root.visible;
- for(let [o,base,ghost] of u.cuts){
- o.visible=u.fade>0&&u.fade<1;o.material=u.fade?ghost:base;ghost.opacity=1-u.fade}
- for(let o of u.trim)o.visible=!u.fade;
- if(!u.fade)return;
  u.panels.forEach((m,i)=>{m.position.x=(i?1:-1)*(.81+1.68*u.slide);m.updateMatrixWorld(true)});
  u.room.frame(dt,null,false)
 }
@@ -5610,16 +5621,10 @@ function shopView167(v,dt){
  if(!u.room)return;
  let atDoor=city218.allowed(1)&&!drive&&dx<2.2&&Math.abs(dz)<2.9;
  let open=atDoor||(!drive&&inShop167(v));
- u.fade=open&&inShop167(v)?1:clamp(u.fade+(open?1:-1)*dt*3.6,0,1);
- let slide=Math.abs((u.visitor?.position.z??20)-6)<2.2||people.some(p=>p.visible&&Math.abs(p.position.x+42)<2.2&&Math.abs(p.position.z-41.4)<2.55);
- u.door=clamp(u.door+(slide?1:-1)*dt*4.5,0,1);
- if(u.fade===0&&!u.root.visible)return;
- u.root.visible=u.fade>0;g.faded=u.root.visible;
- for(let [o,base,ghost] of u.cuts){
- o.visible=u.fade>0&&u.fade<1;o.material=u.fade?ghost:base;ghost.opacity=1-u.fade
- }
- for(let o of g.children)if(o.material?.map)o.visible=!u.fade;
+ u.root.visible=open||x236(u.root,v);
  if(!u.root.visible)return;
+ let slide=Math.abs((u.visitor?.position.z??20)-6)<2.2||people.some(p=>p.visible&&Math.abs(p.position.x+42)<2.2&&Math.abs(p.position.z-41.4)<3.45);
+ u.door=clamp(u.door+(slide?1:-1)*dt*4.5,0,1);
  u.panels.forEach((m,i)=>{m.position.x=(i?1:-1)*(.48+.98*u.door);m.updateMatrixWorld(true)});
  u.room.frame(dt,null,false)
 }
@@ -6772,7 +6777,7 @@ for(let g of packed){
 }
 show171(v,dt);
 foreman172(v,dt);
-for(let [a,b,w,d,g] of sight157){if(g===bank170.shell&&bank170.fade||g===club169.shell&&club169.fade||g===shop167.shell&&shop167.fade)continue;let dx=a-v.x,dz=b-v.z;if(!g.visible&&!g.faded)continue;let hide=false;for(let j=0;!street224&&!first202()&&j<Math.min(55,(g.height143||g.children[0].scale.y)*36/(cam.position.y-center.y)+1);j+=.5)if(Math.abs(dx-j*sin(yaw))<w/2+.26&&Math.abs(dz-j*cos(yaw))<d/2+.26){hide=true;break}if(g===shop167.shell&&(inShop167(v)||Math.abs(v.x+42)<2.2&&Math.abs(v.z-41.4)<2.9))hide=false;if(g===club169.shell&&(inClub169(v)||Math.abs(v.x-42)<2.2&&Math.abs(v.z-7)<3.1))hide=false;if(g===bank170.shell&&(inBank170(v)||Math.abs(v.x-42)<2.2&&Math.abs(v.z+52.5)<3.1))hide=false;if(g===neon173.shell&&(in173(v)||Math.abs(v.x-6)<1.9&&Math.abs(v.z-11)<1.74))hide=false;if(hide!==g.faded){
+for(let [a,b,w,d,g] of sight157){if(g.fixed236||g===bank170.shell&&bank170.fade||g===club169.shell&&club169.fade||g===shop167.shell&&shop167.fade)continue;let dx=a-v.x,dz=b-v.z;if(!g.visible&&!g.faded)continue;let hide=false;for(let j=0;!street224&&!first202()&&j<Math.min(55,(g.height143||g.children[0].scale.y)*36/(cam.position.y-center.y)+1);j+=.5)if(Math.abs(dx-j*sin(yaw))<w/2+.26&&Math.abs(dz-j*cos(yaw))<d/2+.26){hide=true;break}if(g===shop167.shell&&(inShop167(v)||Math.abs(v.x+42)<2.2&&Math.abs(v.z-41.4)<2.9))hide=false;if(g===club169.shell&&(inClub169(v)||Math.abs(v.x-42)<2.2&&Math.abs(v.z-7)<3.1))hide=false;if(g===bank170.shell&&(inBank170(v)||Math.abs(v.x-42)<2.2&&Math.abs(v.z+52.5)<3.1))hide=false;if(g===neon173.shell&&(in173(v)||Math.abs(v.x-6)<1.9&&Math.abs(v.z-11)<3.55))hide=false;if(hide!==g.faded){
 g.faded=hide;
 for(let [o] of g.items){
 if(hide){o.original=o.material;o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.13;o.material.depthWrite=false;o.visible=true}
