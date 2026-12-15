@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.3</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.5</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.3</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.5</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -1569,7 +1569,7 @@ function counter178(p){
 }
 
 const hurt179=new Map(),down179=new Set();
-function damage179(o,h,p,amount=20){
+function damage179(o,h,p,amount=20,restoring=false){
  o.hp179=Math.max(0,o.hp179-amount);
  if(o.hp179){
  let el=hurt179.get(o);
@@ -1599,9 +1599,9 @@ function damage179(o,h,p,amount=20){
  }
  stain.visible=false;
  o.dead179={stain,start:now,pos:o.position.clone(),yaw:o.rotation.y};
- if(o.routine)routines.recordDeath(o.routine);
+ if(!restoring&&o.routine)routines.recordDeath(o.routine);
  o.inFrame=true;down179.add(o);if(o.prop)o.prop.visible=false;
- sound150.event('fall',pos);return true
+ if(!restoring)sound150.event('fall',pos);return true
 }
 function body179(o){if(o.dead179.collected){o.visible=false;return}
  const f=o.dead179,t=now-f.start;
@@ -4104,7 +4104,7 @@ function coast190(){
  for(let a of [-1,1])box(o.torso,a*.12,1.3,.178,.046,.36,.025,navy)
  }
  if(route)rider(0,j?-.23:-.14,true);
- if(!j){rider(-.56,-1.72,false);rider(.56,-1.72,false)}
+ if(route&&!j){rider(-.56,-1.72,false);rider(.56,-1.72,false)}
  return g
  }
  function ink190(){return navy}
@@ -4560,9 +4560,27 @@ function busAction200(){
  }else{on200[active]=b;p.visible=false;p.fight174=null;resetPace(p);resetControls()}
  return true
 }
+// Clear a queue across a bus turn by backing up only when the rear is free.
+function clearTurn244(b,dt){
+ const g=b.g;
+ for(let i=1;i<=25;i++){
+  const c=cars[i];if(!c.occupied||c.speed>.4||distance(c,g)>12)continue;
+  const x=g.position.x-c.position.x,z=g.position.z-c.position.z,a=c.rotation.y;
+  if(x*sin(a)+z*cos(a)<0||Math.abs(x*cos(a)-z*sin(a))>5.8)continue;
+  const u=c.t%36;
+  if(u<18||u>34)continue;
+  const d=Math.min(.9*dt,u-17.9);
+  route(probe137,c.t-d,18,lots[i-1],0);
+  const v=probe137.position;
+  if(blocked223(c,v.x,v.z,probe137.rotation.y)||people.some(p=>p.visible&&hypot(p.position.x-v.x,p.position.z-v.z)<3.5))continue;
+  c.t-=d;c.wait204=now+3;c.speed=0;
+  route(c,c.t,18,lots[i-1],0);
+ }
+}
 function transitTick200(dt){
  for(let b of transit200){
  let q=b.stations[b.next],g=b.g,v=g.position,a=g.rotation.y;
+ const oldD=b.d;
  if(b.wait>0){
  b.wait=Math.max(0,b.wait-dt);
  if(!b.wait){for(let i=0;i<2;i++)if(on200[i]===b)ring200[i]=false;b.next=(b.next+1)%b.stations.length;sound150.event('shut188',v)}
@@ -4587,6 +4605,19 @@ function transitTick200(dt){
  if(left<.025||ds>=left){if(on200[active]===b&&ring200[active])sound150.event('diner',v);b.d=q.d;b.wait=8;b.speed=0;sound150.event('air200',v)}
  place200(b)
  if(blocked223(g,v.x,v.z,g.rotation.y)){b.d=prev223;b.next=next223;b.wait=b.speed=0;place200(b)}
+ }
+ b.still244=!b.wait&&Math.abs(oldD-b.d)<.0001?(b.still244||0)+dt:0;
+ if(b.still244>8)clearTurn244(b,dt);
+ if(b.still244>36&&!on200.includes(b)&&people.every(p=>distance(p,g)>65)&&!seen151(g,6)){
+  // Outside both players' view, advance only to a clear point before the next stop.
+  const left=(q.d-b.d+b.length)%b.length;
+  for(let jump=8;jump<=Math.min(40,left);jump+=2){
+   b.d=(oldD+jump)%b.length;place200(b);
+   if(!blocked223(g,v.x,v.z,g.rotation.y)&&!seen151(g,6)&&people.every(p=>distance(p,g)>45)){
+    b.still244=0;break;
+   }
+   b.d=oldD;place200(b);
+  }
  }
  b.door=clamp(b.door+(b.wait>.45?1:-1)*dt*2.7,0,1);
  for(let {m,a} of b.panels)m.position.z=3.47+a*(.345+.68*b.door);
@@ -7472,10 +7503,19 @@ function pedestrianMap(){
   }
   return best;
  }
- function route(v,destination){
+ function route(v,destination,avoid=false){
   const start=nearest(v.x,Math.min(v.z,Math.abs(v.x)>3.3?127:156),4),end=destination.cell;
   if(start<0||end<0)return [];
+  const changed=[];
+  if(avoid)for(const c of traffic223){
+   if(c.serviceInactive223||c.flood193||hypot(c.position.x-v.x,c.position.z-v.z)>10)continue;
+   for(let i=-13;i<=13;i++)for(let j=-13;j<=13;j++){
+    const k=index(c.position.x,c.position.z)+i+j*width;
+    if(k!==start&&k!==end&&connected[k]&&!blocked[k]&&gap187(c,xOf(k),zOf(k))<.39){blocked[k]=1;changed.push(k)}
+   }
+  }
   search(start,end);
+  for(const k of changed)blocked[k]=0;
   if(parent[end]<0)return [];
   const path=[];
   let direction=0;
@@ -7718,10 +7758,20 @@ function cityRoutines(){
   r.until=trip.hour===17?16:2+trip.id%5;
  }
  // A driver walks to the reserved bay, yields, then follows the block's lane.
+ function occupiedBay(c,b){
+  return blocked223(c,b.x,b.z,-b.sign*pi/2)||people.some(p=>p.visible&&hypot(p.position.x-b.x,p.position.z-b.z)<2.5);
+ }
  function beginDrive(r){
   const c=r.auto,t=c.trip241,b=t.bays[t.index];
   if(t.lost||c.towed221||c.flood193||c.damage204.stall||hypot(c.position.x-b.x,c.position.z-b.z)>.35){
    r.auto=null;return;
+  }
+  t.target=1-t.index;
+  if(occupiedBay(c,t.bays[t.target])){
+   t.retry=now+25;
+   if(!t.index){t.lastDay=day;depart(r,r.home)}
+   else depart(r,walks.find(p=>hypot(p.x-b.x,p.z-b.z)<18)||r.home);
+   return;
   }
   leave(r);r.spot=null;r.phase='driving';
   r.actor.inFrame=r.actor.visible=false;
@@ -7744,7 +7794,13 @@ function cityRoutines(){
  function driveResident(r,dt){
   const c=r.auto,t=c.trip241;
   if(now<t.pause)return;
-  const u=t.at,remaining=t.end-u,section=u%36;
+  const u=t.at;
+  if(t.end-u<=15&&t.end-u>=8&&occupiedBay(c,t.bays[t.target])){
+   t.target=1-t.target;
+   t.end=t.bays[t.target].t;
+   while(t.end<u+16)t.end+=144;
+  }
+  const remaining=t.end-u,section=u%36;
   const red=(Math.floor(u/36)%2!==Math.floor(now/7)%2||now%7>5.45)&&section<=26;
   const limit=red?Math.min(26-section,remaining):remaining;
   let safeDistance=limit;
@@ -7758,12 +7814,23 @@ function cityRoutines(){
   c.speed+=clamp(target-c.speed,-7*dt,3*dt);
   const ds=Math.min(c.speed*dt,safeDistance,remaining);
   const q=lane(t,u+ds);
-  if(!ds||blocked223(c,q.position.x,q.position.z,q.rotation.y)){c.speed=0;return}
+  if(!ds||blocked223(c,q.position.x,q.position.z,q.rotation.y)){
+   c.speed=0;t.stuck=(t.stuck||0)+dt;
+   if(t.stuck>20&&remaining<8&&occupiedBay(c,t.bays[t.target])&&t.at>t.start+.2){
+    // Reverse the last part of the parking maneuver, checking the rear.
+    const back=lane(t,u-.18);
+    if(!blocked223(c,back.position.x,back.position.z,back.rotation.y)&&people.every(p=>!p.visible||p.position.distanceTo(back.position)>2.7)){
+     t.at-=.18;c.position.copy(back.position);c.rotation.y=back.rotation.y;
+    }
+   }
+   return
+  }
+  t.stuck=0;
   t.at+=ds;c.position.copy(q.position);c.rotation.y=q.rotation.y;
   c.spin(ds,section>33||section<3?-.43:0,dt);
   r.actor.position.copy(c.position);r.actor.inFrame=false;
   if(t.end-t.at>.001)return;
-  t.lights(false);t.leaveAfter=now+45;t.index=1-t.index;t.moving=false;t.lastDay=day;
+  t.lights(false);t.leaveAfter=now+45;t.index=t.target;t.moving=false;t.lastDay=day;
   c.speed=0;c.cabin.scale.setScalar(0);
   const b=t.bays[t.index],a=r.actor;
   a.position.set(b.entry.x,.12,b.entry.z);a.rotation.y=c.rotation.y;
@@ -7887,15 +7954,41 @@ function cityRoutines(){
   if(!scheduled(r))depart(r,r.home);
   return true;
  }
+ // Three marked waiting positions map to three different passenger seats.
+ for(const stop of stops200.values()){
+  if(!stop.waiting)continue;
+  const b=stop.waiting;
+  stop.queue=[b];
+  for(const side of [-1,1]){
+   const p=place('bus',b.x+side*.93*stop.dz,b.z-side*.93*stop.dx,b.yaw);
+   if(p){p.stop=stop;stop.queue.push(p)}
+  }
+ }
+ for(const bus of transit200)bus.riders244=Array(3).fill(null);
  const flexible=places.filter(p=>!['work','home','curb'].includes(p.kind));
  let day=0,lastHour=life217.hour;
  const pending=new Set();
- const saveKey='azureCity242';
+ const saveKey='azureCity244';
+ function snapshot(){
+  const health=residents.map(({actor:a})=>a.hp179);
+  const emergencies=[...down179].filter(a=>a.routine&&!a.dead179.collected).map(a=>{
+   const f=a.dead179;
+   return [a.routine.id,f.pos.toArray(),f.yaw,Math.max(0,now-f.start),f.stain.position.toArray()];
+  });
+  const fleet=world220.parked.map(c=>{
+   const t=c.trip241;
+   return {id:t.id,lost:!!(t.lost||c.towed221||c.flood193),pos:c.position.toArray(),yaw:c.rotation.y,
+    index:t.index,day:t.lastDay,wait:Math.max(0,(t.leaveAfter||0)-now),moving:t.moving,
+    start:t.start,end:t.end,at:t.at,target:t.target};
+  });
+  const abandoned=cars.slice(1,26).flatMap((c,i)=>c.occupied?[]:[[i+1,c.position.toArray(),c.rotation.y]]);
+  return {health,emergencies,fleet,abandoned};
+ }
  function save(){
   const records=residents.map(r=>{
    const a=r.actor;
    if(a.dead179||world220.gone.has(a))return null;
-   if(a.running220)return {place:r.home.id,position:[r.home.x,.12,r.home.z],yaw:r.home.yaw,phase:'activity',hunger:r.hunger,social:r.social,fatigue:r.fatigue,friends:r.friends,recent:[],wait:5,rest:0,breakDay:r.breakDay};
+   if(a.running220)return {place:r.home.id,position:a.position.toArray(),yaw:a.rotation.y,phase:'escape',calm:Math.max(.2,(kit211.fear.get(a)?.calm242??now+5)-now),hunger:r.hunger,social:r.social,fatigue:r.fatigue,friends:r.friends,recent:[],wait:5,rest:0,breakDay:r.breakDay};
    // Bus traffic restarts on load. Resume riders at the next stop.
    const stop=r.bus?.stations[r.bus.next];
    const trip=r.auto?.trip241;
@@ -7907,11 +8000,11 @@ function cityRoutines(){
     hunger:r.hunger,fatigue:r.fatigue,social:r.social,friends:r.friends,recent:r.recent,
     commuting:!!r.commuting,toWork:!!r.toWork,wait:Math.max(0,r.until-now),breakDay:r.breakDay,rest:Math.max(0,(r.breakUntil||0)-now)};
   });
-  try{localStorage.setItem(saveKey,JSON.stringify({hour:life217.hour,day,records,arrivals:[...arrivals],generations:residents.map(r=>r.generation)}))}catch{}
+  try{localStorage.setItem(saveKey,JSON.stringify({...snapshot(),hour:life217.hour,day,records,arrivals:[...arrivals],generations:residents.map(r=>r.generation)}))}catch{}
  }
  function restore(){
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(saveKey)||localStorage.getItem('azureCity240')||localStorage.getItem('azureCity239')||localStorage.getItem('azureCity238'))}catch{return}
+  try{saved=JSON.parse(localStorage.getItem(saveKey)||localStorage.getItem('azureCity242')||localStorage.getItem('azureCity240')||localStorage.getItem('azureCity239')||localStorage.getItem('azureCity238'))}catch{return}
   if(!saved||![previousCount,residents.length].includes(saved.records?.length)||!Number.isFinite(saved.hour))return;
   const valid=saved.records.every(row=>!row||(places[row.place]&&Array.isArray(row.position)&&
    row.position.length===3&&row.position.every(Number.isFinite)&&Array.isArray(row.friends)&&Array.isArray(row.recent)&&
@@ -7935,11 +8028,47 @@ function cityRoutines(){
    r.spot=null;
    r.until=0;
   }
+  for(const [id,pos,yaw,age,stain] of saved.emergencies||[]){
+   const a=residents[id]?.actor;
+   if(!a||!arrivals.has(id)||!pos.every(Number.isFinite))continue;
+   world220.gone.delete(a);a.position.fromArray(pos);a.rotation.y=yaw;
+   damage179(a,yaw,null,100,true);a.dead179.start=now-age;
+   a.dead179.stain.position.fromArray(stain);a.dead179.stain.updateMatrixWorld(true);
+  }
+  for(const [i,pos,yaw] of saved.abandoned||[]){
+   if(i<1||i>25||!pos.every(Number.isFinite))continue;
+   const c=cars[i];c.occupied=false;c.speed=0;c.cabin.scale.setScalar(0);
+   c.position.fromArray(pos);c.rotation.y=yaw;
+   if(pos[2]>127||pos[1]<0||blocked223(c,pos[0],pos[2],yaw)){
+    c.position.set(-405,-10,-400);c.serviceInactive223=true;
+   }
+  }
+  for(const f of saved.fleet||[]){
+   const r=residents[f.id],c=r?.auto;
+   if(!c||!f.pos.every(Number.isFinite))continue;
+   const t=c.trip241;
+   t.lastDay=f.day;t.index=f.index;t.leaveAfter=now+f.wait;
+   if(f.lost){
+    t.lost=true;r.auto=null;c.cabin.scale.setScalar(0);
+    c.position.fromArray(f.pos);c.rotation.y=f.yaw;
+    if(c.position.z>127||c.position.y<0||blocked223(c,c.position.x,c.position.z,c.rotation.y)){
+     c.position.set(-405,-10,-400);c.serviceInactive223=true;
+    }
+   }else if(f.moving){
+    t.at=f.at;t.start=f.start;t.end=f.end;t.target=f.target??1-f.index;t.pause=now+.5;t.moving=true;
+    c.position.fromArray(f.pos);c.rotation.y=f.yaw;c.cabin.scale.setScalar(1);t.lights(true);
+   }else{
+    const b=t.bays[t.index];c.position.set(b.x,.15,b.z);c.rotation.y=-b.sign*pi/2;
+   }
+  }
   for(const r of residents){
    const row=saved.records[r.id];
    if(!row||arrivals.has(r.id))continue;
-   const spot=places[row.place].kind==='home'?r.home:places[row.place];
-   if(r.auto){
+   let spot=places[row.place].kind==='home'?r.home:places[row.place];
+   if(row.commuting&&spot===r.job&&!scheduled(r)){
+    r.approach=spot={...spot,kind:'walk',owner:null,x:map.xOf(spot.cell),z:map.zOf(spot.cell),beforeShift:true};
+   }
+   if(!saved.fleet&&r.auto){
     const trip=r.auto.trip241;
     trip.index=row.parking===1?1:0;trip.lastDay=row.tripDay??-1;
     const b=trip.bays[trip.index];
@@ -7948,11 +8077,19 @@ function cityRoutines(){
    if(spot.owner||spot.kind==='work'&&spot!==r.job)continue;
    const a=r.actor;
    r.commuting=!!row.commuting;
-   r.toWork=!!row.toWork&&r.commute?.stop===spot;
+   r.toWork=!!row.toWork&&r.commute?.stop.stop===spot.stop;
    a.position.fromArray(row.position);
-   if(spot.kind==='home'&&row.phase!=='travel')a.position.set(spot.x,.12,spot.z);
+   if(spot.kind==='home'&&row.phase==='activity')a.position.set(spot.x,.12,spot.z);
    a.rotation.y=row.yaw;
-   if(row.phase==='travel')depart(r,spot);
+   const hp=saved.health?.[r.id];
+   if(hp>0&&hp<100)damage179(a,0,null,100-hp,true);
+   if(row.phase==='escape'){
+    a.running220=true;
+    const f={start:now,calm242:now+row.calm,dir:row.yaw,p:people[active],home:a.position.clone(),pos:a.position.clone(),speed:3.5};
+    kit211.fear.set(a,f);
+   }else if(r.auto?.trip241.moving){
+    r.phase='driving';a.position.copy(r.auto.position);a.inFrame=a.visible=false;
+   }else if(row.phase==='travel')depart(r,spot);
    else{
     r.spot=spot;
     if(spot.kind!=='walk'&&spot.kind!=='home')spot.owner=r;
@@ -7966,10 +8103,18 @@ function cityRoutines(){
  }
  window.addEventListener('pagehide',save);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  function scheduled(state){
   if(!state.shift)return false;
   const [start,end]=state.shift,h=life217.hour;
   return start<end?h>=start&&h<end:h>=start||h<end;
+ }
+ function commuteTime(r){
+  const v=r.actor.position;
+  const path=map.route(v,r.job);
+  let x=v.x,z=v.z,d=0;
+  for(const [a,b] of path){d+=hypot(a-x,b-z);x=a;z=b}
+  return (d+hypot(r.job.x-x,r.job.z-z))/(60*clamp(r.actor.speed||1.4,1.15,1.85))+.18+r.sleepOffset*.2;
  }
  function choose(state){
   const h=life217.hour,v=state.actor.position;
@@ -7977,7 +8122,7 @@ function cityRoutines(){
   if(state.auto){
    const t=state.auto.trip241;
    if(t.lost||state.auto.towed221||state.auto.flood193)state.auto=null;
-   else if(t.index?(now>=(t.leaveAfter||0)&&(h>=t.hour+2||h<6)):(!cancel&&t.lastDay!==day&&h>=t.hour&&h<t.hour+1.7)){
+   else if(now>=(t.retry||0)&&(t.index?(now>=(t.leaveAfter||0)&&(h>=t.hour+2||h<6)):(!cancel&&t.lastDay!==day&&h>=t.hour&&h<t.hour+1.7))){
     const entry=t.bays[t.index].entry;
     if(state.spot!==entry)return entry;
    }
@@ -7990,17 +8135,23 @@ function cityRoutines(){
   }
   if(state.shift&&!scheduled(state)){
    const untilShift=(state.shift[0]-h+24)%24;
-   const commute=hypot(state.job.x-v.x,state.job.z-v.z)/75+.48+state.sleepOffset*.45;
-   const trip=state.commute;
-   if(trip&&state.spot===state.home&&untilShift<commute+.8&&untilShift>.8&&!trip.stop.owner&&trip.stop.available<=now){
-    state.toWork=true;state.commuting=true;
-    return trip.stop;
-   }
-   if(state.toWork)state.toWork=false;
-   if((untilShift<commute||state.commuting&&untilShift<6)&&state.spot!==state.job){
-    state.commuting=true;
-    state.approach??=walks.reduce((a,b)=>hypot(a.x-state.job.x,a.z-state.job.z)<hypot(b.x-state.job.x,b.z-state.job.z)?a:b);
-    return state.approach;
+   if(untilShift<7&&state.spot!==state.job){
+    const commute=state.spot===state.home?(state.fromHome244??=commuteTime(state)):state.commuting?0:commuteTime(state);
+    const trip=state.commute;
+    const waiting=trip?.stop.stop.queue?.find(p=>!p.owner&&p.available<=now);
+    if(waiting&&state.spot===state.home&&untilShift<commute+.85&&untilShift>commute+.45){
+     state.toWork=true;state.commuting=true;return waiting;
+    }
+    state.toWork=false;
+    if(untilShift<=commute||state.commuting){
+     state.commuting=true;
+     if(!state.approach){
+      const p=state.job;
+      state.approach={...p,kind:'walk',owner:null,x:map.xOf(p.cell),z:map.zOf(p.cell),beforeShift:true};
+     }
+     return state.approach;
+    }
+    if(untilShift<commute+.95&&state.spot===state.home)return state.home;
    }
   }
   if(scheduled(state)){
@@ -8030,7 +8181,7 @@ function cityRoutines(){
    if(socialEvent&&(!state.local||life217.rain>.35||h<(event==='jam'?15:9)||h>=(event==='hoops'?20:22)||(state.id+day)%7===0))continue;
    if(p.kind==='line'&&(h<15&&h>=5||state.spot?.kind==='line'))continue;
    const d=hypot(p.x-v.x,p.z-v.z);
-   if(scheduled(state)&&(p.kind==='bus'||hypot(p.x-state.job.x,p.z-state.job.z)>14))continue;
+   if(scheduled(state)&&(p.kind==='bus'||hypot(p.x-state.job.x,p.z-state.job.z)>8))continue;
    if(d>(socialEvent&&favorites[state.hobby]===event?145:55)||d<1.5)continue;
    if(['eat','drink','queue'].includes(state.spot?.kind)&&in184(p))continue;
    if(['eat','drink'].includes(p.kind)&&state.hunger<.35)continue;
@@ -8072,7 +8223,7 @@ function cityRoutines(){
   speaking.delete(actor);
  }
  function depart(state,destination){
-  if(!destination||destination===state.spot){state.until=now+6;return}
+  if(!destination||destination===state.spot){state.until=now+(state.commuting?1:4);return}
   const actor=state.actor,v=actor.position;
   let path;
   if(state.spot&&['eat','drink','sit','home','swim'].includes(state.spot.kind)&&state.phase==='activity'){
@@ -8087,7 +8238,8 @@ function cityRoutines(){
    path.unshift([state.spot.x,127]);
   }
   if(destination.kind==='home'&&destination!==state.home)return;
-  if(state.toWork&&destination!==state.commute.stop)state.toWork=false;
+  state.waiting=0;state.stall244=0;
+  if(state.toWork&&destination.stop!==state.commute.stop.stop)state.toWork=false;
   leave(state);
   state.spot=destination;
   if(destination.kind!=='home'&&destination.kind!=='walk')destination.owner=state;
@@ -8117,6 +8269,8 @@ function cityRoutines(){
   if(spot.height)actor.position.y=spot.height;
   if(spot.kind==='curb')state.until=now+.65;
   if(spot.kind==='walk')state.until=now+1+Math.random()*4;
+  if(spot.beforeShift)state.until=now+1;
+  if(spot.kind==='work')state.commuting=false;
   if(spot.kind==='home'){
    actor.inFrame=false;
    state.until=now+3+state.sleepOffset*4;
@@ -8177,6 +8331,14 @@ function cityRoutines(){
     Math.abs(c.position.x-v.x)<7&&Math.abs(c.position.z-v.z)<7&&
     gap187(c,v.x+dx/d*.55,v.z+dz/d*.55)<.22&&gap187(c,v.x,v.z)>.21)){
     state.waiting=(state.waiting||0)+dt;
+    if(state.waiting>2.5&&now>=(state.rerouteAfter||0)){
+     state.rerouteAfter=now+3;
+     const detour=map.route(v,spot,true);
+     if(detour.length&&!state.turnBack){
+      state.path=detour;state.step=0;state.waiting=0;
+      break;
+     }
+    }
     if(state.waiting>5&&state.step>0){
      const last=path[state.step-1];
      path[state.step]=last;
@@ -8205,10 +8367,15 @@ function cityRoutines(){
  }
  // A passenger keeps the same model and profile through the next stop.
  function board(bus,stop){
-  const state=stop?.waiting?.owner;
-  if(!state||scheduled(state)||state.toWork&&bus!==state.commute.line||state.bus||state.phase!=='activity'||bus.passenger||bus.wait<4||bus.door<.8)return;
+  const slot=bus.riders244.indexOf(null);
+  if(slot<0||bus.wait<2.65||bus.door<.8||now<(bus.nextBoard244||0))return;
+  const state=stop?.queue?.map(p=>p.owner).filter(r=>r&&r.phase==='activity'&&!scheduled(r)&&
+   (!r.toWork||r.commute?.line===bus)&&!r.bus&&!r.actor.dead179&&!r.actor.running220&&!r.actor.fall&&!notice180(r.actor)&&!reactions175.has(r.actor))
+   .sort((a,b)=>Number(b.toWork)-Number(a.toWork)||a.until-b.until)[0];
+  if(!state)return;
   const actor=state.actor;
-  if(actor.dead179||actor.running220||actor.fall||notice180(actor)||reactions175.has(actor))return;
+  bus.nextBoard244=now+.6;
+  state.seat244=slot;
   pending.delete(state);
   leave(state);
   state.spot=null;
@@ -8218,21 +8385,22 @@ function cityRoutines(){
   state.progress=0;
   state.previousWater=actor.water190;
   actor.water190=true;
-  bus.passenger=state;
-  bus.guests[0].scale.setScalar(0);
+  bus.riders244[slot]=state;
+  bus.guests[slot].scale.setScalar(0);
  }
  function ride(state,dt){
   const {actor,bus}=state,body=bus.g,angle=body.rotation.y;
   const stop=bus.stations[bus.next];
-  if(state.phase==='riding'&&bus.next!==state.startStop&&bus.wait>2&&bus.door>.8){
+  if(state.phase==='riding'&&bus.next!==state.startStop&&bus.wait>2&&bus.door>.8&&bus.wait<=8-state.seat244*.55){
    state.phase='exiting';
    state.progress=0;
   }
   state.progress=Math.min(1,state.progress+dt*.55);
   const exiting=state.phase==='exiting';
   const k=exiting?1-state.progress:state.progress;
-  const curbX=stop.x+stop.dx*2.78,curbZ=stop.z+stop.dz*2.78;
-  const seat=bus.guests[0].position;
+  const offset=(state.seat244-1)*.93;
+  const curbX=stop.x+stop.dx*2.78+offset*stop.dz,curbZ=stop.z+stop.dz*2.78-offset*stop.dx;
+  const seat=bus.guests[state.seat244].position;
   const inside=clamp((k-.5)*2,0,1),step=Math.min(1,k*2);
   const x=-1.29+(seat.x+1.29)*inside,z=3.47+(seat.z-3.47)*inside;
   const X=body.position.x+x*cos(angle)+z*sin(angle);
@@ -8253,7 +8421,9 @@ function cityRoutines(){
   if(state.progress<1)return;
   if(!exiting){state.phase='riding';return}
   actor.water190=state.previousWater;
-  state.bus=bus.passenger=null;
+  bus.riders244[state.seat244]=null;
+  bus.guests[state.seat244].scale.setScalar(1);
+  state.bus=null;
   state.spot=null;
   state.phase='activity';
   state.until=now+.6;
@@ -8313,7 +8483,15 @@ function cityRoutines(){
       state.retryWork=now+5;
       depart(state,state.job);
      }
+     const prev=o.position.clone();
      move(state,elapsed,near);
+     state.stall244=prev.distanceToSquared(o.position)<.0001?(state.stall244||0)+elapsed:0;
+     if(state.phase==='travel'&&state.stall244>12){
+      const route=map.route(o.position,state.spot,true);
+      if(route.length){state.path=route;state.step=0;state.turnBack=false}
+      else{leave(state);state.phase='activity';state.spot=null;state.until=now+2}
+      state.stall244=0;
+     }
     }
     else if(now>=state.until||(['jam','hoops'].includes(o.role)||state.spot?.party?.domino)&&(life217.rain>.35||life217.hour>=(o.role==='hoops'?20:22))||state.job&&(scheduled(state)?state.spot!==state.job&&!(now<state.breakUntil):state.spot===state.job))pending.add(state);
    }
