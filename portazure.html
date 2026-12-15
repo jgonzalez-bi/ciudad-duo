@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 23.8</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 23.9</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v23.8</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v23.9</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -2811,6 +2811,16 @@ for(let [i,f] of seats146.entries())if(i%5===0||f.parent.position.x===0&&f.paren
 }
 {
  let start=crowd146.length;
+ // Mesa de dominó del barrio
+ const mesa=group(s,-84,.12,-80);
+ box(mesa,0,.46,0,.2,.92,.2,0x544239);
+ box(mesa,0,.93,0,1.08,.1,.76,0xbd8653);
+ box(mesa,0,.99,0,1,.025,.68,0x146959);
+ for(let j=0;j<7;j++){
+  let x=(j-3)*.126,z=j%2*.09-.04;
+  box(mesa,x,1.017,z,.116,.028,.064,0xffefcf);
+  for(let k of [-1,1])box(mesa,x+k*.03,1.034,z,.015,.006,.015,0x182234)
+ }
  circle146(-84,-80,4);circle146(-49,-74,3);local146("coffee",-50,-77.6,pi);
  for(let a of [-1,1]){local146('sit',-84+a*.82,-87.95,0);local146('sit',-42+a*.8,-87.95,0)}
  local146('coffee',-87.8,-81,pi);local146('phone',-39,-79,-1.2);
@@ -4341,7 +4351,9 @@ function play196(v){
  for(let [j,m] of steam196.children.entries()){
  let k=(now*.49+j/7)%1;m.position.set(.37*sin(j*4)+k*k*.7,2*k,.17*cos(j));m.scale.setScalar(.12+.58*k);m.material.opacity=.31*(1-k)
  }
- let p=south196[3],u=clamp((t-2.6)/1.05,0,1),b=clamp((t-3.65)/1.35,0,1);
+ let p=routines.residents.find(a=>a.actor.role==='hoops')?.actor;
+ if(!p||p.dead179||p.running220){ball196.visible=false;return}
+ let u=clamp((t-2.6)/1.05,0,1),b=clamp((t-3.65)/1.35,0,1);
  ball196.position.set(-42.48+.48*u-.48*b,t<2.6?.31+Math.abs(sin(t*pi*5/2.6))*.91+clamp((t-2.25)/.35,0,1)*1.46:t<3.65?1.77+1.34*u+7*u*(1-u):3.11-2.8*Math.min(1,b*2.4)+Math.abs(sin(b*pi*2.4))*b,-82-4.35*(u-b));
  ball196.rotation.x=now*4;
  if(p.inFrame&&!notice180(p)&&!p.dead179&&!p.fall&&!reactions175.has(p)){
@@ -5436,7 +5448,7 @@ for(let [g,cloud] of vents141)if(g.visible)for(let m of cloud)if(m.visible)m.upd
 for(let a of buckets.values())a.mesh.count=0;
 for(let g of packed)if(g.visible&&!g.faded){
  if(dynamic151.has(g)){g.updateMatrixWorld(true);if(g.legs)ground233(g)}
- for(let [o,a] of g.items){let m=a.mesh,i=m.count++;m.setMatrixAt(i,o.matrixWorld);m.setColorAt(i,o.material.color)}
+ for(let [o,a] of g.items){let m=a.mesh,i=m.count++;m.setMatrixAt(i,o.matrixWorld);m.setColorAt(i,o.shift239&&((g.role==="work")===!!g.routine?.job?.street)?o.shift239:o.material.color)}
 }
 for(let a of buckets.values()){
  let m=a.mesh;m.visible=m.count>0;if(!m.visible)continue;
@@ -6753,7 +6765,7 @@ if(!drive){for(let viewer of people)lookNear(viewer,all146,dt,true);p.walk(steps
 view151();streets151();const phase=Math.floor(now/7)%2,amber=now%7>5.45;
 life217.tick(dt,v);streetTick(now,phase,amber);animate141(now);
 let near=lots.slice().sort((a,b)=>hypot(a.x-v.x,a.y-v.z)-hypot(b.x-v.x,b.y-v.z));
-routines.update(v,dt);pedestrians135(dt,v);social146(dt,v);for(let [i,o] of south196.slice(0,3).entries())if(o.inFrame&&!notice180(o)&&!o.fall&&!o.dead179&&!reactions175.has(o))dance173(o,i,now*10.7);
+routines.update(v,dt);pedestrians135(dt,v);social146(dt,v);
 enter187(dt);flee187(dt);
  if(drive&&!vessel190&&!boarding187){current187.switch147();current187.hero187.scale.setScalar(1);for(let n of current187.original187)n.scale.setScalar(0)}
 for(let [i,c] of cars.entries())if(c.visible)c.heads.forEach((h,j)=>h.rotation.y=.12*sin(now*1.3+i+j)+(!j&&c.speed<.15?.46*sin(now*2.4):0));
@@ -7559,13 +7571,51 @@ function cityRoutines(){
   }
   state.until=now+20+Math.random()*50;
  }
+ const previousCount=residents.length;
+ for(const actor of south196){
+  const {x,z}=actor.position;
+  const spot=place(actor.role,x,z,actor.rotation.y);
+  if(spot)register(actor,spot).until=now+62;
+ }
+ const interests=['Música','Baloncesto','Dominó','Café','Vida nocturna','Paseos','Gastronomía','Amigos'];
+ const favorites=['jam','hoops','mesa','coffee','dance','walk','eat','talk'];
+ const labels={chef:'Chef',tray:'Camarero',server:'Atención al cliente',courier:'Reparto',dj:'DJ',bar:'Barra',ems:'Paramédico'};
+ const posts=[
+  [44,-54,8,17,'Seguridad · North Bank'],[39,-54,8,17,'Atención · North Bank'],
+  [-44,43,6,23,'Reparto · Freshway'],[-39,43,6,23,'Pedidos · Freshway'],
+  [2,-72.5,10,21,'Entrenador · Iron District'],[-2,-72.5,10,21,'Promoción · Iron District'],
+  [-79,-82,12,21,'Venta de comida'],[-46,-76,9,18,'Deportes · South Block'],
+  [44,89,17,3,'Eventos · Neon'],[82,-33,8,18,'Transporte sanitario'],
+  [-14,-6,8,18,'Recepción · Taller'],[8,12,7,19,'Reparto local']
+ ];
+ for(const [id,[x,z,start,end,title]] of posts.entries()){
+  const r=residents[id],cell=map.nearest(x,z,3);
+  if(cell<0)continue;
+  r.job=place('work',map.xOf(cell),map.zOf(cell),z===-54?pi:0);
+  r.job.street=true;r.shift=[start,end];r.title=title;
+ }
+ for(const p of places)if(p.party&&hypot(p.x+84,p.z+80)<1.2)p.party.domino=true;
+ for(const r of residents){
+  const a=r.actor,role=a.dinerRole||a.job173||a.job185;
+  r.tourist=!r.job&&r.id>=35&&r.id<65;
+  r.title??=r.job?(labels[role]||(a.pdJob?'Policía':a.job185?'Personal médico':'Salvavidas')):r.tourist?'Turista':'Residente';
+  r.local=a.position.x< -30&&a.position.z< -69||[4,6,7,10,12,13,14,15].includes(r.id);
+  r.hobby=r.spot?.party?.domino?2:a.role==='jam'?0:a.role==='hoops'?1:r.local?r.id%4:r.tourist?4+r.id%3:3+r.id%5;
+  r.interest=interests[r.hobby];
+  if(r.job&&a.shirt147){
+   const color=r.job.street?[0x224a74,0x224a74,0x168561,0x168561,0xb94d34,0xb94d34][r.id]||0x146e82:[0x5479ab,0x8c535e,0x428772][r.id%3];
+   for(const [m] of a.items||[])if(m.material.color.getHex()===a.shirt147){
+    m.shift239=new T.Color(color);
+   }
+  }
+ }
  const groups=new Set();
  for(const spot of places)if(spot.party)groups.add(spot.party);
  for(const party of groups)party.members=[];
  const flexible=places.filter(p=>!['work','home'].includes(p.kind));
  let day=0,lastHour=life217.hour;
  const pending=new Set();
- const saveKey='azureCity238';
+ const saveKey='azureCity239';
  function save(){
   const records=residents.map(r=>{
    const a=r.actor;
@@ -7583,8 +7633,8 @@ function cityRoutines(){
  }
  function restore(){
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(saveKey))}catch{return}
-  if(!saved||saved.records?.length!==residents.length||!Number.isFinite(saved.hour))return;
+  try{saved=JSON.parse(localStorage.getItem(saveKey)||localStorage.getItem('azureCity238'))}catch{return}
+  if(!saved||![previousCount,residents.length].includes(saved.records?.length)||!Number.isFinite(saved.hour))return;
   const valid=saved.records.every(row=>!row||(places[row.place]&&Array.isArray(row.position)&&
    row.position.length===3&&row.position.every(Number.isFinite)&&Array.isArray(row.friends)&&Array.isArray(row.recent)&&
    [row.yaw,row.hunger,row.fatigue,row.social,row.wait,row.rest].every(Number.isFinite)));
@@ -7592,6 +7642,7 @@ function cityRoutines(){
   lastHour=life217.hour=saved.hour;
   day=saved.day;
   for(const r of residents){
+   if(r.id>=saved.records.length)continue;
    leave(r);
    r.spot=null;
    r.until=0;
@@ -7626,14 +7677,17 @@ function cityRoutines(){
   const h=life217.hour,v=state.actor.position;
   if(state.beach&&state.spot!==state.beach&&h>8&&h<18&&life217.rain<.35&&
      !state.recent.slice(0,2).includes(state.beach.id))return state.beach;
-  if(state.spot?.kind==='line'){
+  if(!state.shift&&state.spot?.kind==='line'){
    const floor=flexible.find(p=>p.kind==='dance'&&!p.owner&&p.available<=now);
    if(floor)return floor;
   }
   if(state.shift&&!scheduled(state)){
    const untilShift=(state.shift[0]-h+24)%24;
    const commute=hypot(state.job.x-v.x,state.job.z-v.z)/75+.65;
-   if(untilShift<commute||state.spot===state.job&&untilShift<4)return state.job;
+   if(untilShift<commute&&state.spot!==state.job){
+    state.approach??=walks.reduce((a,b)=>hypot(a.x-state.job.x,a.z-state.job.z)<hypot(b.x-state.job.x,b.z-state.job.z)?a:b);
+    return state.approach;
+   }
   }
   if(scheduled(state)){
    const elapsed=(h-state.shift[0]+24)%24;
@@ -7644,7 +7698,7 @@ function cityRoutines(){
    if(!(now<state.breakUntil))return state.job;
   }else{
    // Stagger sleep and wake times. Night owls stay out past midnight.
-   const nightOwl=state.id%5===0,bedtime=nightOwl?2:21+state.id%3;
+   const nightOwl=state.hobby===4||state.shift?.[1]<6,bedtime=nightOwl?2:21+state.id%3;
    const wake=nightOwl?10:6+state.id%3;
    if(nightOwl?h>=bedtime&&h<wake:h< wake||h>=bedtime)return state.home;
   }
@@ -7652,13 +7706,20 @@ function cityRoutines(){
   for(const p of flexible){
    if(p.owner||p.available>now||state.recent.includes(p.id))continue;
    if(p.specialist)continue;
+   const event=p.party?.domino?'mesa':p.kind;
+   const socialEvent=['jam','hoops','mesa'].includes(event);
+   if(socialEvent&&(!state.local||life217.rain>.35||h<(event==='jam'?15:9)||h>=(event==='hoops'?20:22)||(state.id+day)%7===0))continue;
    if(p.kind==='line'&&(h<15&&h>=5||state.spot?.kind==='line'))continue;
    const d=hypot(p.x-v.x,p.z-v.z);
-   if(d>55||d<1.5)continue;
+   if(scheduled(state)&&(p.kind==='bus'||hypot(p.x-state.job.x,p.z-state.job.z)>14))continue;
+   if(d>(socialEvent&&favorites[state.hobby]===event?145:55)||d<1.5)continue;
    if(['eat','drink','queue'].includes(state.spot?.kind)&&in184(p))continue;
    if(['eat','drink'].includes(p.kind)&&state.hunger<.35)continue;
    if(state.spot?.kind==='dance'&&p.kind==='dance')continue;
    let weight=Math.random()*3-d*.058;
+   if(favorites[state.hobby]===event)weight+=socialEvent?8:2.3;
+   if(p.party?.members.some(a=>state.friends.includes(a.routine.id)))weight+=2;
+   if(state.tourist&&(p.z>102||in184(p)||in173(p)))weight+=2;
    if(p.kind==='eat'||p.kind==='drink')weight+=state.hunger*4+Number(h>=12&&h<14||h>=18&&h<20);
    if(p.kind==='talk')weight+=state.social*2+(p.party.members.length?1:0);
    if(p.kind==='sit')weight+=state.fatigue*3;
@@ -7669,6 +7730,7 @@ function cityRoutines(){
    if(life217.rain>.3)weight+=in184(p)||in173(p)?2:-.5;
    if(weight>score){score=weight;best=p}
   }
+  if(!best&&scheduled(state))return state.job;
   return best||walks[Math.floor(Math.random()*walks.length)];
  }
  function leave(state){
@@ -7698,6 +7760,7 @@ function cityRoutines(){
    const entry={x:map.xOf(cell),z:map.zOf(cell)};
    path=map.route(entry,destination);
   }else path=map.route(v,destination);
+  if(!path.length&&map.nearest(v.x,v.z)===destination.cell)path=[[destination.x,destination.z]];
   if(!path.length){state.until=now+3;return}
   if(state.spot?.kind==='work'&&state.spot.height)state.downFrom=v.y;
   if(state.spot?.kind==='swim'){
@@ -7719,6 +7782,7 @@ function cityRoutines(){
   actor.rotation.y=spot.yaw;
   actor.anchor.copy(actor.position);
   actor.role=spot.kind;
+  if(spot.party?.domino||['jam','hoops'].includes(spot.kind))state.until=now+45+Math.random()*48;
   actor.party=spot.party;
   actor.support165=spot.wall;
   if(spot.kind==='bus')state.until=now+42+Math.random()*37;
@@ -7818,7 +7882,7 @@ function cityRoutines(){
  // A passenger keeps the same model and profile through the next stop.
  function board(bus,stop){
   const state=stop?.waiting?.owner;
-  if(!state||state.bus||state.phase!=='activity'||bus.passenger||bus.wait<4||bus.door<.8)return;
+  if(!state||scheduled(state)||state.bus||state.phase!=='activity'||bus.passenger||bus.wait<4||bus.door<.8)return;
   const actor=state.actor;
   if(actor.dead179||actor.running220||actor.fall||notice180(actor)||reactions175.has(actor))return;
   pending.delete(state);
@@ -7909,18 +7973,35 @@ function cityRoutines(){
      state.leavingBeach=true;
      state.until=Math.min(state.until,now+state.id%5);
     }
-    if(state.phase==='travel')move(state,elapsed,near);
-    else if(now>=state.until)pending.add(state);
+    if(state.phase==='travel'){
+     if(state.job&&scheduled(state)&&state.spot!==state.job&&!(now<state.breakUntil)&&now>=(state.retryWork||0)){
+      state.retryWork=now+5;
+      depart(state,state.job);
+     }
+     move(state,elapsed,near);
+    }
+    else if(now>=state.until||(['jam','hoops'].includes(o.role)||state.spot?.party?.domino)&&(life217.rain>.35||life217.hour>=(o.role==='hoops'?20:22))||state.job&&(scheduled(state)?state.spot!==state.job&&!(now<state.breakUntil):state.spot===state.job))pending.add(state);
    }
    if(state.phase==='activity'&&o.party){
     o.index=o.party.members.length;
     o.party.members.push(o);
    }
-   if(!o.inFrame||o.role==='work')continue;
+   if(!o.inFrame)continue;
+   if(o.role==='work'){
+    if(state.job.street){
+     o.walk(0,false,dt);
+     const beat=now+state.id;
+     o.rotation.y=state.job.yaw+.45*sin(beat*.52);
+     if(sin(beat*.8)>.15)gesture(o.legs[1],1,.32,1.33,.38,.7);
+     lookNear(o,people,dt,false);
+    }
+    continue;
+   }
+   if(o.role==='hoops')o.walk(0,false,dt);
    if(state.phase==='travel'||['walk','queue','line','bus'].includes(o.role)||!state.spot){
     o.walk(0,state.phase==='travel',dt);
     if(near)lookNear(o,people,dt,false);
-   }else if(o.role==='dance'){
+   }else if(o.role==='dance'||o.role==='jam'){
     o.walk(0,false,dt);
     dance173(o,state.id,now*11);
    }
@@ -7948,7 +8029,7 @@ function cityRoutines(){
    if(party.members.length<2||now<(party.nextChat||0))continue;
    const [a,b]=party.members;
    const familiar=a.routine.friends.includes(b.routine.id);
-   const exchanges=familiar?[
+   const exchanges=party.domino?[['¡Paso!','Me toca.'],['¿Otra partida?','¡La revancha!'],['¡Doble seis!','Esa era la mía.']]:familiar?[
     ['¡Qué gusto verte!','¿Cómo te ha ido?'],['¿Café más tarde?','A las seis, ¿sí?'],
     ['¿Todo bien en casa?','Por suerte, sí.']
    ]:[
@@ -7977,6 +8058,32 @@ function cityRoutines(){
  return {residents,places,update,atDoor,speaking,board};
 }
 const routines=cityRoutines();
+// A short tap inspects a resident without consuming camera drags.
+{
+ const card=document.createElement('div');
+ card.style.cssText='position:fixed;top:13%;left:50%;transform:translateX(-50%);background:#0c192bef;color:white;border-left:4px solid #51edcb;border-radius:7px;padding:9px 15px;z-index:99;pointer-events:none;font:600 13px/1.5 system-ui;white-space:nowrap;box-shadow:0 5px 20px #0005';
+ document.body.append(card);card.hidden=true;
+ let tap,timer;
+ screen.addEventListener('pointerdown',e=>tap=[e.pointerId,e.clientX,e.clientY,performance.now()]);
+ screen.addEventListener('pointerup',e=>{
+  if(!tap||tap[0]!==e.pointerId||hypot(e.clientX-tap[1],e.clientY-tap[2])>9||performance.now()-tap[3]>420)return;
+  let selected,best=34;
+  for(const r of routines.residents){
+   const a=r.actor;
+   if(!a.inFrame||a.dead179||distance(a,people[active])>12)continue;
+   const v=a.position.clone();v.y+=1;v.project(lens202());
+   if(Math.abs(v.z)>1)continue;
+   const d=hypot((1+v.x)*innerWidth/2-e.clientX,(1-v.y)*innerHeight/2-e.clientY);
+   if(d<best){best=d;selected=r}
+  }
+  card.hidden=!selected;
+  if(!selected)return;
+  const {title,interest,actor,shift,spot,phase}=selected;
+  const action=phase==='travel'?(spot?.kind==='work'?'Al trabajo':spot?.kind==='home'?'A casa':'En camino'):spot?.party?.domino?'Jugando dominó':({jam:'Bailando',dance:'Bailando',hoops:'Jugando básquet',work:'En turno',talk:'Conversando',eat:'Comiendo',bus:'En la parada',phone:'Con el móvil',sit:'Descansando',fish:'Pescando',swim:'Nadando'})[actor.role]||'Tiempo libre';
+  card.innerHTML='<span style="color:#59f2ce">'+title+'</span>'+(shift?' &nbsp; '+shift.map(n=>n+':00').join('–'):'')+'<br>'+action+' · Afición: '+interest;
+  clearTimeout(timer);timer=setTimeout(()=>card.hidden=true,4200);
+ });
+}
 
 tick()
 </script></html>
