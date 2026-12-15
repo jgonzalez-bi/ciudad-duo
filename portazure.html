@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.2</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.3</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.2</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.3</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -7790,21 +7790,46 @@ function cityRoutines(){
  }
  // The population slot retains its housing and occupation, not the former identity.
  const arrivals=new Map();
+ // Each housing slot has its own set of looks, even across mixed generations.
+ const shirts243=[0x408f98,0xe5be63,0xa75586,0x536db9,0xb95b34,0x488053,0xf27663,0x704684,0xc0d1dc,0x1b4260,0x924446,0x948052,0xe2ead2,0x247471,0xca7c41,0x494759,0x7c9ed2,0xf6acaf,0x82934a,0x369fc5];
+ const skin243=[0x955336,0x673b2b,0xb87351,0xffc18e,0x814931,0xe5a379,0xf3c7ae,0xd39166];
+ const hair243=[0x281d1a,0xa95e37,0xd6b172,0x412632,0x191923,0x81503b,0x534c49,0x70362b,0x9b8164,0x383032];
+ function hash243(n){
+  n=Math.imul(n^(n>>>16),0x7feb352d);
+  n=Math.imul(n^(n>>>15),0x846ca68b);
+  return (n^(n>>>16))>>>0;
+ }
+ const pool243=Array.from({length:shirts243.length*skin243.length*hair243.length},(_,i)=>i);
+ for(let i=pool243.length-1;i>0;i--){
+  const k=hash243(i+679)% (i+1);
+  [pool243[i],pool243[k]]=[pool243[k],pool243[i]];
+ }
+ const wardrobe243=residents.map(r=>{
+  const looks=[],used=new Set([r.actor.shirt147]);
+  while(looks.length<6){
+   const index=pool243.findIndex(code=>!used.has(shirts243[code%shirts243.length]));
+   const code=pool243.splice(index<0?0:index,1)[0];
+   used.add(shirts243[code%shirts243.length]);looks.push(code);
+  }
+  return looks;
+ });
  function profile(r,generation){
   const a=r.actor;
   r.generation=generation;
   r.personId=r.id+generation*residents.length;
   if(!generation)return;
-  const seed=r.id*73+generation*47;
-  r.hobby=(seed+generation*2)%8;
-  r.interest=interests[r.hobby];r.sleepOffset=(seed%59)/60;
-  r.early=!r.job&&!r.tourist&&seed%7===2;
-  r.restless=!r.job&&!r.tourist&&seed%11===1;r.rainShy=seed%3!==0;
-  a.persona=seed%4;a.mood178=(seed+1)%4;a.phrase178=seed%3;
-  a.profile=seed%6;a.walkStyle=walks134[a.profile];a.speed=a.walkStyle[6];
-  const newShirt=new T.Color([0x408f98,0xe5be63,0xa75586,0x536db9,0xb95b34,0x488053][seed%6]);
-  const newSkin=new T.Color([0x955336,0x673b2b,0xb87351,0xffc18e,0x814931,0xe5a379][seed%6]);
-  const newHair=new T.Color([0x281d1a,0xa95e37,0xd6b172,0x412632][seed%4]);
+  const pick=(tag,n)=>hash243(r.personId^Math.imul(tag,0x9e3779b9))%n;
+  r.hobby=pick(1,interests.length);
+  r.interest=interests[r.hobby];r.sleepOffset=pick(2,59)/60;
+  r.early=!r.job&&!r.tourist&&pick(3,7)===0;
+  r.restless=!r.job&&!r.tourist&&pick(4,11)===0;r.rainShy=pick(5,3)!==0;
+  a.persona=pick(6,4);a.mood178=pick(7,4);a.phrase178=pick(8,3);
+  a.profile=pick(9,walks134.length);a.walkStyle=walks134[a.profile];a.speed=a.walkStyle[6]*(.96+pick(10,9)*.01);
+  const code=wardrobe243[r.id][(generation-1)%6],pair=Math.floor(code/shirts243.length);
+  const newShirt=new T.Color(shirts243[code%shirts243.length]);
+  const newSkin=new T.Color(skin243[pair%skin243.length]);
+  const newHair=new T.Color(hair243[Math.floor(pair/skin243.length)]);
+  r.look243=code;
   for(const [m] of a.items||[]){
    const c=m.material.color.getHex();
    if(c===a.skin)m.person242=newSkin;
