@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.0</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.1</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.0</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.1</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -3906,7 +3906,7 @@ function near187(p){
  if(drive||boarding187||ride171||p.bench173||p.sit184||p.position.y>.7||area180(p.position)!==0)return null;
  let pick=null,best=1.65;
  for(const c of cars){
- if(c.towed221||c.damage204?.swing||c.flood193||!c.visible||distance(p,c)>4.8)continue;
+ if(c.trip241?.moving||c.towed221||c.damage204?.swing||c.flood193||!c.visible||distance(p,c)>4.8)continue;
  let d=gap187(c,p.position.x,p.position.z);
  if(d>=best||!side187(c,p))continue;
  let a=c.rotation.y,dx=p.position.x-c.position.x,dz=p.position.z-c.position.z;
@@ -3953,6 +3953,7 @@ function act187(){
  }
  if(!route)return
  }}
+ if(c.trip241){c.trip241.lost=true;c.trip241.lights(true)}
  current187=c;c.occupied=false;c.speed=0;velocity=0;c.visible=true;
  resetPace(p);resetControls();p.fight174=null;
  boarding187={route,p,c,o,end,door,side,exit,t:0,stand,src:p.position.clone(),duration:exit?1.04:o?1.68:1.18};
@@ -5120,17 +5121,36 @@ const port219=(()=>{
 })();
 
 const world220=(()=>{
- const curbParking223=false,parked=[],gone=new Set(),sunk=new Set(),geometry=[];
- if(curbParking223)for(let [i,[x,z,a]] of [[0,0,0],[-42,0,1],[42,0,2],[0,42,3],[-42,42,3],[42,-42,0],[-84,0,0],[84,42,2],[0,-42,1],[42,42,1],[-42,84,2],[0,84,1]].entries()){
- let b=a*pi/2;for(let j=0;j<4;j++){let t=(a+j)*pi/2,X=x+16.34*sin(t),Z=z+16.34*cos(t);if(!transit200.some(bus=>bus.path.some(p=>hypot(p.x-X,p.z-Z)<10))){b=t;break}}let g=group(s,x,.032,z);g.rotation.y=b;
- for(let side of [-1,1]){
- let u=side*6.65;
- box(g,u,0,16.36,6.48,.024,2.57,0x3c4654);
- box(g,u,.022,17.62,6.48,.016,.079,0xf7e5ba);
- for(let j of [-1,1])box(g,u+j*3.21,.022,16.36,.09,.016,2.55,0xeee2cd);
- if(side===(i%2?1:-1)){
- let c=car([4,6,10,11,9,8][i%6]);c.position.set(x+u*cos(b)+16.34*sin(b),.062,z+16.34*cos(b)-u*sin(b));c.rotation.y=b-pi/2;c.cabin.scale.setScalar(0);c.occupied=false;cars.push(c);parked.push(c)
- }}
+ const parked=[],gone=new Set(),sunk=new Set(),geometry=[];
+ // Paired curb bays. Leave the two running lanes and stop platforms clear.
+ for(const [id,x,z,side,hour,model] of [[33,-42,-42,-1,17,4],[13,-42,-84,-1,18,10],[29,42,84,1,19,16]]){
+  const lot=lots.find(l=>l.x===x&&l.y===z);
+  const bays=[side,-side].map(sign=>{
+   const u=[6,7,5,8,4,-6,-7,-5].find(u=>{
+    const X=x+sign*u,Z=z+sign*15.36;
+    return !blocks.some(([a,b,w,d])=>Math.abs(X-a)<w/2+2.25&&Math.abs(Z-b)<d/2+1.02)
+     &&![...stops200.values()].some(q=>hypot(q.x-X,q.z-Z)<5.6);
+   });
+   if(u==null)return null;
+   const X=x+sign*u,Z=z+sign*15.36;
+   const g=group(s,X,.134,Z);
+   box(g,0,0,0,5.65,.018,2.27,0x414b56);
+   for(const k of [-1,1]){
+    box(g,k*2.76,.016,0,.088,.018,2.24,0xfff6da);
+    box(g,k*2.32,.016,sign*1.09,.93,.018,.081,0xfff6da);
+   }
+   box(g,0,.016,-sign*1.09,5.6,.018,.082,0xfff6da);
+   return {x:X,z:Z,sign,t:(sign===1?18:90)-u};
+  });
+  if(bays.includes(null))continue;
+  const c=car(model),b=bays[0];
+  c.position.set(b.x,.15,b.z);c.rotation.y=-b.sign*pi/2;
+  c.cabin.scale.setScalar(0);c.occupied=false;c.speed=0;
+  c.trip241={id,lot,bays,hour,index:0,lastDay:-1};
+  const glows=[...Object.values(c.damage204.frontLights),...Object.values(c.damage204.rearLights)].map(arr=>arr.at(-1));
+  c.trip241.lights=on=>{for(const glow of glows)glow.visible=on};
+  c.trip241.lights(false);
+  cars.push(c);parked.push(c);
  }
  const ems=car(1,true),med=actor(mint,1039,false,0x0b989c),bed=group(),lamp=[];
  box(ems,0,1.56,-1,2.03,1.44,2.62,white);
@@ -7396,6 +7416,7 @@ function pedestrianMap(){
  for(const [x,z,w,d,g] of [...solid,...blocks]){
   if(g!==neon173.shell&&g!=='azure'&&Math.abs(x)<110&&Math.abs(z)<158)obstacle(x,z,w,d);
  }
+ for(const c of world220.parked)for(const b of c.trip241.bays)obstacle(b.x,b.z,4.5,2.25);
  for(const [x,z,w,d] of [[84,-46,20,12],[84,-36,5,7],[42,-90,20,12],[0,-79,15,10],[-6.65,-7,11,10]])obstacle(x,z,w,d);
  const old=checking175;
  checking175=true;
@@ -7675,7 +7696,69 @@ function cityRoutines(){
  const groups=new Set();
  for(const spot of places)if(spot.party)groups.add(spot.party);
  for(const party of groups)party.members=[];
- const flexible=places.filter(p=>!['work','home'].includes(p.kind));
+ for(const c of world220.parked){
+  const trip=c.trip241,r=residents[trip.id];
+  r.auto=c;
+  for(const b of trip.bays)b.entry=place('curb',b.x,b.z-b.sign*1.88,b.sign===1?0:pi);
+  if(trip.bays.some(b=>!b.entry)){r.auto=null;continue}
+  r.actor.position.set(r.home.x,.12,r.home.z);
+  r.spot=r.home;
+  r.until=trip.hour===17?16:2+trip.id%5;
+ }
+ // A driver walks to the reserved bay, yields, then follows the block's lane.
+ function beginDrive(r){
+  const c=r.auto,t=c.trip241,b=t.bays[t.index];
+  if(t.lost||c.towed221||c.flood193||c.damage204.stall||hypot(c.position.x-b.x,c.position.z-b.z)>.35){
+   r.auto=null;return;
+  }
+  leave(r);r.spot=null;r.phase='driving';
+  r.actor.inFrame=r.actor.visible=false;
+  c.cabin.scale.setScalar(1);
+  t.lights(true);t.moving=true;t.start=b.t;t.at=b.t;
+  t.end=t.bays[1-t.index].t;
+  if(t.end<t.start)t.end+=144;
+  t.pause=now+.8;
+ }
+ const sample=new T.Object3D();
+ function lane(t,u){
+  route(sample,u,18,t.lot,0);
+  const a=sample.rotation.y,edge=Math.min(u-t.start,t.end-u);
+  const k=clamp(1-edge/8,0,1),shift=2.64*k*k*(3-2*k);
+  sample.position.x-=cos(a)*shift;sample.position.z+=sin(a)*shift;
+  sample.position.y=.15*k;
+  sample.rotation.y+=Math.sign((t.start+t.end)/2-u)*1.98*k*(1-k);
+  return sample;
+ }
+ function driveResident(r,dt){
+  const c=r.auto,t=c.trip241;
+  if(now<t.pause)return;
+  const u=t.at,remaining=t.end-u,section=u%36;
+  const red=(Math.floor(u/36)%2!==Math.floor(now/7)%2||now%7>5.45)&&section<=26;
+  const limit=red?Math.min(26-section,remaining):remaining;
+  let safeDistance=limit;
+  for(let d=.4;d<=Math.min(10,remaining+.4);d+=.5){
+   const q=lane(t,Math.min(t.end,u+d)),v=q.position;
+   if(blocked223(c,v.x,v.z,q.rotation.y)||people.some(p=>p.visible&&hypot(p.position.x-v.x,p.position.z-v.z)<2.6)){
+    safeDistance=Math.min(safeDistance,Math.max(0,d-.6));break
+   }
+  }
+  const target=Math.min(6.8-2*life217.rain,Math.sqrt(11*safeDistance),remaining<8?3.25:7);
+  c.speed+=clamp(target-c.speed,-7*dt,3*dt);
+  const ds=Math.min(c.speed*dt,safeDistance,remaining);
+  const q=lane(t,u+ds);
+  if(!ds||blocked223(c,q.position.x,q.position.z,q.rotation.y)){c.speed=0;return}
+  t.at+=ds;c.position.copy(q.position);c.rotation.y=q.rotation.y;
+  c.spin(ds,section>33||section<3?-.43:0,dt);
+  r.actor.position.copy(c.position);r.actor.inFrame=false;
+  if(t.end-t.at>.001)return;
+  t.lights(false);t.leaveAfter=now+45;t.index=1-t.index;t.moving=false;t.lastDay=day;
+  c.speed=0;c.cabin.scale.setScalar(0);
+  const b=t.bays[t.index],a=r.actor;
+  a.position.set(b.entry.x,.12,b.entry.z);a.rotation.y=c.rotation.y;
+  r.phase='activity';r.last=now;r.until=now+1;
+  if(!t.index)depart(r,r.home);
+ }
+ const flexible=places.filter(p=>!['work','home','curb'].includes(p.kind));
  let day=0,lastHour=life217.hour;
  const pending=new Set();
  const saveKey='azureCity240';
@@ -7685,10 +7768,12 @@ function cityRoutines(){
    if(a.dead179||a.running220||world220.gone.has(a))return null;
    // Bus traffic restarts on load. Resume riders at the next stop.
    const stop=r.bus?.stations[r.bus.next];
-   const position=stop?[stop.x+stop.dx*2.78,.12,stop.z+stop.dz*2.78]:a.position.toArray();
+   const trip=r.auto?.trip241;
+   const bay=trip?.bays[trip.index].entry;
+   const position=trip?.moving?[bay.x,.12,bay.z]:stop?[stop.x+stop.dx*2.78,.12,stop.z+stop.dz*2.78]:a.position.toArray();
    const distanceTo=p=>hypot(p.x-position[0],p.z-position[2]);
    const destination=r.spot||walks.reduce((a,b)=>distanceTo(a)<distanceTo(b)?a:b);
-   return {place:destination.id,position,yaw:a.rotation.y,phase:r.spot?r.phase:'travel',
+   return {parking:trip?.index,tripDay:trip?.lastDay,place:destination.id,position,yaw:a.rotation.y,phase:r.spot?r.phase:'travel',
     hunger:r.hunger,fatigue:r.fatigue,social:r.social,friends:r.friends,recent:r.recent,
     commuting:!!r.commuting,toWork:!!r.toWork,wait:Math.max(0,r.until-now),breakDay:r.breakDay,rest:Math.max(0,(r.breakUntil||0)-now)};
   });
@@ -7714,6 +7799,12 @@ function cityRoutines(){
    const row=saved.records[r.id];
    if(!row)continue;
    const spot=places[row.place].kind==='home'?r.home:places[row.place];
+   if(r.auto){
+    const trip=r.auto.trip241;
+    trip.index=row.parking===1?1:0;trip.lastDay=row.tripDay??-1;
+    const b=trip.bays[trip.index];
+    r.auto.position.set(b.x,.15,b.z);r.auto.rotation.y=-b.sign*pi/2;
+   }
    if(spot.owner||spot.kind==='work'&&spot!==r.job)continue;
    const a=r.actor;
    r.commuting=!!row.commuting;
@@ -7742,6 +7833,14 @@ function cityRoutines(){
  }
  function choose(state){
   const h=life217.hour,v=state.actor.position;
+  if(state.auto){
+   const t=state.auto.trip241;
+   if(t.lost||state.auto.towed221||state.auto.flood193)state.auto=null;
+   else if(t.index?(now>=(t.leaveAfter||0)&&(h>=t.hour+2||h<6)):(t.lastDay!==day&&h>=t.hour&&h<t.hour+1.7)){
+    const entry=t.bays[t.index].entry;
+    if(state.spot!==entry)return entry;
+   }
+  }
   if(state.beach&&state.spot!==state.beach&&h>8&&h<18&&life217.rain<.35&&
      !state.recent.slice(0,2).includes(state.beach.id))return state.beach;
   if(!state.shift&&state.spot?.kind==='line'){
@@ -7871,6 +7970,7 @@ function cityRoutines(){
    state.leavingBeach=false;
   }
   if(spot.height)actor.position.y=spot.height;
+  if(spot.kind==='curb')state.until=now+.65;
   if(spot.kind==='walk')state.until=now+1+Math.random()*4;
   if(spot.kind==='home'){
    actor.inFrame=false;
@@ -7928,7 +8028,7 @@ function cityRoutines(){
      break;
     }
    }
-   if(near&&traffic223.some(c=>!c.serviceInactive223&&!c.flood193&&
+   if(near&&traffic223.some(c=>!(spot.kind==='curb'&&c===state.auto)&&!c.serviceInactive223&&!c.flood193&&
     Math.abs(c.position.x-v.x)<7&&Math.abs(c.position.z-v.z)<7&&
     gap187(c,v.x+dx/d*.55,v.z+dz/d*.55)<.22&&gap187(c,v.x,v.z)>.21)){
     state.waiting=(state.waiting||0)+dt;
@@ -8021,6 +8121,7 @@ function cityRoutines(){
   for(const [actor,line] of speaking)if(now-line.start>2)speaking.delete(actor);
   for(const state of residents){
    const o=state.actor,d=hypot(o.position.x-v.x,o.position.z-v.z);
+   if(state.phase==='driving'){driveResident(state,dt);state.last=now;continue}
    if(state.bus){
     ride(state,dt);
     continue;
@@ -8077,7 +8178,7 @@ function cityRoutines(){
     continue;
    }
    if(o.role==='hoops')o.walk(0,false,dt);
-   if(state.phase==='travel'||['walk','queue','line','bus'].includes(o.role)||!state.spot){
+   if(state.phase==='travel'||['walk','queue','line','bus','curb'].includes(o.role)||!state.spot){
     o.walk(0,state.phase==='travel',dt);
     if(near)lookNear(o,people,dt,false);
    }else if(o.role==='dance'||o.role==='jam'){
@@ -8101,6 +8202,7 @@ function cityRoutines(){
    pending.delete(state);
    const actor=state.actor;
    if(actor.dead179||actor.running220||notice180(actor)||actor.fall||actor.stagger||actor.complaint||reactions175.has(actor))continue;
+   if(state.spot?.kind==='curb'&&state.auto){beginDrive(state);continue}
    depart(state,choose(state));
    break;
   }
@@ -8138,33 +8240,6 @@ function cityRoutines(){
  return {residents,places,update,atDoor,speaking,board};
 }
 const routines=cityRoutines();
-// A short tap inspects a resident without consuming camera drags.
-{
- const card=document.createElement('div');
- card.style.cssText='position:fixed;top:13%;left:50%;transform:translateX(-50%);background:#0c192bef;color:white;border-left:4px solid #51edcb;border-radius:7px;padding:9px 15px;z-index:99;pointer-events:none;font:600 13px/1.5 system-ui;white-space:nowrap;box-shadow:0 5px 20px #0005';
- document.body.append(card);card.hidden=true;
- let tap,timer;
- screen.addEventListener('pointerdown',e=>tap=[e.pointerId,e.clientX,e.clientY,performance.now()]);
- screen.addEventListener('pointerup',e=>{
-  if(!tap||tap[0]!==e.pointerId||hypot(e.clientX-tap[1],e.clientY-tap[2])>9||performance.now()-tap[3]>420)return;
-  let selected,best=34;
-  for(const r of routines.residents){
-   const a=r.actor;
-   if(!a.inFrame||a.dead179||distance(a,people[active])>12)continue;
-   const v=a.position.clone();v.y+=1;v.project(lens202());
-   if(Math.abs(v.z)>1)continue;
-   const d=hypot((1+v.x)*innerWidth/2-e.clientX,(1-v.y)*innerHeight/2-e.clientY);
-   if(d<best){best=d;selected=r}
-  }
-  card.hidden=!selected;
-  if(!selected)return;
-  const {title,interest,actor,shift,spot,phase}=selected;
-  const action=selected.bus?'En autobús':selected.toWork?'Bus al trabajo':selected.commuting?'Al trabajo':phase==='travel'?(spot?.kind==='work'?'Al trabajo':spot?.kind==='home'?'A casa':'En camino'):spot?.party?.domino?'Jugando dominó':({jam:'Bailando',dance:'Bailando',hoops:'Jugando básquet',work:'En turno',talk:'Conversando',eat:'Comiendo',bus:'En la parada',phone:'Con el móvil',sit:'Descansando',fish:'Pescando',swim:'Nadando'})[actor.role]||'Tiempo libre';
-  card.innerHTML='<span style="color:#59f2ce">'+title+'</span>'+(shift?' &nbsp; '+shift.map(n=>n+':00').join('–'):'')+'<br>'+action+' · Afición: '+interest+
-   '<div style="margin-top:4px;padding-top:4px;border-top:1px solid #ffffff30;font-size:12px;color:#ffda90">'+selected.household.address+' <span style="color:#c5d6e4">· '+selected.houseType+'</span></div>';
-  clearTimeout(timer);timer=setTimeout(()=>card.hidden=true,4200);
- });
-}
 
 tick()
 </script></html>
