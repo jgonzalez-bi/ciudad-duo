@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 25.0</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 25.1</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><output id="fps" aria-live="off" style="position:fixed;right:47px;bottom:3px;z-index:11;pointer-events:none;background:#08111fe6;border-radius:5px;padding:3px 7px;color:#84efd1;font:700 12px monospace;font-variant-numeric:tabular-nums">-- FPS</output><aside><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v25.0</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><output id="fps" aria-live="off" style="position:fixed;right:47px;bottom:3px;z-index:11;pointer-events:none;background:#08111fe6;border-radius:5px;padding:3px 7px;color:#84efd1;font:700 12px monospace;font-variant-numeric:tabular-nums">-- FPS</output><aside><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v25.1</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -3162,6 +3162,10 @@ function build173(){
  for(let j=0;j<3;j++)led(hall,6,3.72-j*.13,.19,10.8,.047,.04,j%2?t:p);
  label(hall,'N E O N',6,2.76,.23,4.1,1.04,'#ff49ad');
  for(let i=0;i<9;i++)for(let j=0;j<10;j++){let o=led(hall,3.76+i*.56,.015,3.28+j*.56,.535,.022,.535,b);n.tiles.push(o)}
+ // One draw for the whole animated floor, with independent tile colors.
+ const floor=n.floor251=new T.InstancedMesh(cube,new T.MeshBasicMaterial(),n.tiles.length);
+ n.tiles.forEach((o,i)=>{o.updateMatrix();floor.setMatrixAt(i,o.matrix);floor.setColorAt(i,o.material.color);hall.remove(o)});
+ floor.instanceColor.setUsage(T.DynamicDrawUsage);hall.add(floor);
  unit(6,1.94,3.1,.82,1.11,k);led(hall,6,1,2.37,3.14,.074,.06,p);
  for(let a of [-1,1]){
  B(6+a*.84,1.15,1.91,.66,.08,.66,0xbeb6e5,pole141);
@@ -3223,7 +3227,7 @@ function night173(v,dt){
  for(let a of [-1,1]){let m=n['door'+a];m.visible=n.front.visible;m.position.x=6+a*(.62+1.24*n.door)}
  n.ball.visible=inside;n.ball.rotation.y=now;
  n.beams.forEach((g,i)=>{g.visible=inside;g.rotation.y=sin(t*.125+i*2)*.51;g.rotation.x=.49+.13*sin(t*.25+i)});
- if(inside)n.tiles.forEach((m,i)=>m.material.color.setHSL((.72+.15*sin(i*.38+t*.21)+.08*cos(t*.25)),.89,.14+.13*(1+sin(i*1.9+t))));
+ if(inside){n.tiles.forEach((m,i)=>n.floor251.setColorAt(i,m.material.color.setHSL((.72+.15*sin(i*.38+t*.21)+.08*cos(t*.25)),.89,.14+.13*(1+sin(i*1.9+t)))));n.floor251.instanceColor.needsUpdate=true}
  n.staff.forEach((o,i)=>{
  if(o.routine&&o.role!=='work')return;
  o.visible=inside;if(!inside||o.dead179)return;if(notice180(o))return observe180(o,dt);
@@ -5409,6 +5413,7 @@ const world220=(()=>{
  dome.visible=true;dome.position.copy(eye.position);dome.scale.setScalar(eye.far*.945);dome.updateMatrixWorld(true);
  fog224.color.copy(night).lerp(skyDay,day).lerp(dusk,w*.95).lerp(cloudy.setHex(0x1d2843).lerp(skyDay,day*.38),life217.cloud*.94);
  fog224.near=43-rain*25;fog224.far=102-rain*40;
+ if(eye.isPerspectiveCamera){const ratio=eye.far/114;fog224.far*=ratio;fog224.near*=Math.sqrt(ratio)}
  U.tm.value=now;U.day.value=day;U.warm.value=w;U.cloud.value=life217.cloud;U.storm.value=life217.thunder;U.bolt.value=life217.bolt||0;
  let angle=(h-6)*pi/12;U.sunDir.value.set(.43*cos(angle),sin(angle),-cos(angle)).normalize();
  for(let o of gone)o.visible=o.inFrame=false;
@@ -5557,6 +5562,10 @@ function exterior232(g){
  return !b||frustum151.intersectsBox(b)
 }
 function view151(){
+ const camera251=lens202();
+ far251+=clamp((light251?68:114)-far251,-1.4,1.4);
+ if(camera251.isPerspectiveCamera&&camera251.far!==far251){camera251.far=far251;camera251.updateProjectionMatrix()}
+
  let lens=lens202();lens.updateMatrixWorld();frustum151.setFromProjectionMatrix(pv151.multiplyMatrices(lens.projectionMatrix,lens.matrixWorldInverse))
 }
 function seen151(o,radius=1.55){
@@ -6487,7 +6496,14 @@ camera(dt,p,actual>.001);
 return actual>.001
 }
 
-function size(){let w=innerWidth,h=innerHeight,l=Math.max([15,6,29][z],8*h/w)/2;r.setPixelRatio(Math.min(1.25,Math.max(.48,360/h),840/w));r.setSize(w,h);cam.left=-(cam.right=l*w/h);cam.bottom=-(cam.top=l);cam.updateProjectionMatrix()}
+let light251=false,slow251=0,fast251=0,far251=114;
+function budget251(rate){
+ slow251=rate<31?slow251+1:0;fast251=rate>42?fast251+1:0;
+ if((!light251&&slow251>=4)||(light251&&fast251>=12)){
+  light251=!light251;slow251=fast251=0;size()
+ }
+}
+function size(){let w=innerWidth,h=innerHeight,l=Math.max([15,6,29][z],8*h/w)/2;r.setPixelRatio(Math.min(1.25,Math.max(.48,360/h),840/w)*(light251?.9:1));r.setSize(w,h);cam.left=-(cam.right=l*w/h);cam.bottom=-(cam.top=l);cam.updateProjectionMatrix()}
 onresize=size;size();
 function distance(a,b){return a.position.distanceTo(b.position)}
 function safe(x,z,m,ignore187=false){if(inside159[active])return hall159.free(x,z,m);
@@ -6939,7 +6955,7 @@ $('down171').onclick=()=>lift171(-1);$('up171').onclick=()=>lift171(1);
 // Count actual frame callbacks, independent of the capped simulation delta.
 const fps250=$('fps');
 let start250=null,frames250=0;
-function reset250(){start250=null;frames250=0;fps250.textContent='-- FPS'}
+function reset250(){slow251=fast251=0;start250=null;frames250=0;fps250.textContent='-- FPS'}
 document.addEventListener('visibilitychange',reset250);
 function sample250(stamp){
  if(document.hidden||!Number.isFinite(stamp))return;
@@ -6948,7 +6964,7 @@ function sample250(stamp){
  const elapsed=stamp-start250;
  if(elapsed<500)return;
  const measured=1000*frames250/elapsed,rate=measured<10?Number(measured.toFixed(1)):Math.round(measured);
- fps250.textContent=rate+' FPS';
+ budget251(measured);fps250.textContent=rate+' FPS';
  fps250.style.color=rate<20?'#ff9789':rate<30?'#ffcf72':'#84efd1';
  start250=stamp;frames250=0;
 }
@@ -7264,9 +7280,14 @@ function updateAim(dt=0, forceScan=false){
  if(!locked){
   const blend=1-Math.exp(-dt*15);
   if(!stickX&&!stickY){velX250=velY250=0}
-  else{velX250+=(stickX-velX250)*blend;velY250+=(stickY-velY250)*blend}
-  cursor.x=clamp(cursor.x+velX250*1.5*dt/scaleX,-.95,.95);
-  cursor.y=clamp(cursor.y+velY250*1.18*dt/scaleY,-.93,.93);
+  else{
+   // Ease acceleration only. Track direction and braking immediately.
+   const speed=hypot(stickX,stickY),prev=hypot(velX250,velY250);
+   const factor=Math.min(1,(prev+(speed-prev)*blend)/speed);
+   velX250=stickX*factor;velY250=stickY*factor
+  }
+  cursor.x=clamp(cursor.x+velX250*.82*dt/scaleX,-.95,.95);
+  cursor.y=clamp(cursor.y+velY250*.66*dt/scaleY,-.93,.93);
   if(now>=cool250){
    let gap=assistRadius;
    for(const actor of targets){
@@ -7295,7 +7316,7 @@ function steer215(e){
  const radius=radius250,distance=hypot(x,y);
  const nx=x/(distance||1),ny=y/(distance||1);
  pressure250=clamp(distance/radius,0,1);
- const strength=clamp((pressure250-.23)/.77,0,1)**1.85;
+ const strength=clamp((pressure250-.30)/.70,0,1)**2;
  if(pressure250<.28){used250=false;push250=0}
  if(pressure250<.76)push250=0;
  stickX=nx*strength;
