@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 24.9</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PORT AZURE • Pixel Edition • 25.0</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090d21;color:white;font:700 13px Arial;overflow:hidden}canvas{display:block}aside,nav,footer,#pad,#act,#tip{position:fixed}aside{left:3%;top:5%;border-left:4px solid #41ffde;padding:9px 14px;background:#090d21de;border-radius:4px;pointer-events:none}b{letter-spacing:2px;font-size:16px}em{color:#55fadb;font: bold 11px monospace}#task{margin-top:6px;color:#ffe29a}nav{right:3%;top:5%}button,#pad{color:white;background:#0b1029b5;border:1px solid #ffffff65;border-radius:50px;height:44px;min-width:44px;font:bold 17px Arial;cursor:pointer}button:active{background:#107e79}#pad{width:var(--move-pad-size);height:var(--move-pad-size);bottom:6%;left:5%;border-radius:100%;display:grid;place-items:center;background:#12193566}i{width:48px;height:48px;background:#f4ffffaa;border-radius:100%;box-shadow:0 0 20px #64feff66}footer{right:4%;bottom:6%;display:grid;gap:8px}footer button{font-size:12px;padding:0 16px}#act{bottom:calc(6% + 109px);right:4%;background:#63ffe3;color:#10213a;font-size:13px;padding:0 20px}#tip{bottom:5%;left:50%;transform:translateX(-50%);background:#080920c9;padding:8px 13px;border-radius:20px;text-align:center;font-size:12px;pointer-events:none}@media(max-width:600px){nav{top:105px}#tip{bottom:25%;width:70%}}
 #map,aside,#tip{pointer-events:none}@media(max-width:600px){nav{top:4%}} aside{border-radius:0;box-shadow:3px 3px #ed408c;font-family:monospace}canvas{image-rendering:pixelated} #map{top:calc(5% + 44px);left:3%;width:min(25vh,29vw,135px);border:2px solid #b7d5e4;border-radius:50%;box-shadow:0 3px 12px #0009;z-index:2;pointer-events:auto}.riding200 #run,.riding200 #pad{display:none!important}body.riding200 #act{width:auto;padding:0 12px;color:#09172b}#act{min-width:86px}#punch174.aim215{width:clamp(94px,31vh,118px);height:clamp(94px,31vh,118px);right:calc(4% + 85px);transform:none;background:#1018279c;border:2px solid #ffbe76cc;box-shadow:inset 0 0 0 13px #ff983022;touch-action:none}
@@ -9,7 +9,7 @@
 #aim215:after{content:'';position:absolute;inset:5px;border-radius:50%;background:white}
 @media(max-width:395px){#punch174.aim215{width:87px;height:87px;right:calc(4% + 71px)}}
 </style>
-<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><aside><em id=fps hidden></em><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v24.9</small>
+<canvas id="map" width="240" height="240" style="position:fixed;cursor:pointer"></canvas><output id="fps" aria-live="off" style="position:fixed;right:47px;bottom:3px;z-index:11;pointer-events:none;background:#08111fe6;border-radius:5px;padding:3px 7px;color:#84efd1;font:700 12px monospace;font-variant-numeric:tabular-nums">-- FPS</output><aside><div id=task>11.1</div></aside><small style="pointer-events:none;position:fixed;right:6px;bottom:3px;font:11px monospace;color:#fff9;text-shadow:0 1px 3px black">v25.0</small>
 <nav><button hidden id="cab201" style="width:auto;padding:0 12px;font-size:12px">EXTERIOR</button><button hidden id="home191" style="width:auto;padding:0 12px;font-size:12px">VOLVER</button><button id=music150 aria-label="Sonido">♫</button><button id=full>⛶</button></nav>
 <div id=pad><i id=stick></i></div><footer><button id=swap>P1 ⇄ P2</button><button id=run aria-label="Correr">🏃</button><button class=pedal id=brake aria-label="Frenar y retroceder">FRENO / R</button><button class=pedal id=gas aria-label="Acelerar">GAS</button></footer><button hidden id=act></button><div id=tip>Arrastra para girar</div>
 <div id="lift171" hidden><button id="down171">▼</button><button id="up171">▲</button></div>
@@ -5719,7 +5719,7 @@ function radar(v){
  let north=Math.atan2(S,C*tilt);c.translate(108*sin(north),-108*cos(north));c.fillStyle='#081526';c.beginPath();c.arc(0,0,11,0,7);c.fill();c.fillStyle='white';c.textAlign='center';c.font='bold 16px Arial';c.fillText('N',0,6);c.restore()
 }
 
-let keys={},vx=0,vy=0,active=0,drive=false,yaw=-1.32,target=yaw,z=0,fast=false,angle=0,now=0,steps=0,center=new T.Vector3(-1,0,13),frames=0,last=0,clock=new T.Clock;
+let keys={},vx=0,vy=0,active=0,drive=false,yaw=-1.32,target=yaw,z=0,fast=false,angle=0,now=0,steps=0,center=new T.Vector3(-1,0,13),clock=new T.Clock;
 let entered=0,span=11,view=11,follow=0,manual=-10,velocity=0,lead=new T.Vector3,drag=new Map,screen=r.domElement;
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),wrap=a=>Math.atan2(sin(a),cos(a));
 // Each player keeps an outdoor position and a separate room avatar.
@@ -6936,7 +6936,23 @@ function lift171(dir){
  ride171={p,from:v.y,to:.12+3.35*(f+dir),t:0};resetPace(p)
 }
 $('down171').onclick=()=>lift171(-1);$('up171').onclick=()=>lift171(1);
-function tick(){requestAnimationFrame(tick);if(vessel190?.land190){vessel190.land190=false;board190()}let dt=Math.min(.06,clock.getDelta());if(kit211(dt))return;now+=dt;effects205(dt);tick206(dt);reset175();for(const [o,f] of witnesses180)if(now>=f.until||o.dead179||o.fall||o.stagger||!f.p.visible)end180(o,f);frames++;if(clock.elapsedTime-last>=1){$('fps').textContent='19.0 · '+Math.round(frames/(clock.elapsedTime-last))+' FPS';last=clock.elapsedTime;frames=0}
+// Count actual frame callbacks, independent of the capped simulation delta.
+const fps250=$('fps');
+let start250=null,frames250=0;
+function reset250(){start250=null;frames250=0;fps250.textContent='-- FPS'}
+document.addEventListener('visibilitychange',reset250);
+function sample250(stamp){
+ if(document.hidden||!Number.isFinite(stamp))return;
+ if(start250===null){start250=stamp;return}
+ frames250++;
+ const elapsed=stamp-start250;
+ if(elapsed<500)return;
+ const measured=1000*frames250/elapsed,rate=measured<10?Number(measured.toFixed(1)):Math.round(measured);
+ fps250.textContent=rate+' FPS';
+ fps250.style.color=rate<20?'#ff9789':rate<30?'#ffcf72':'#84efd1';
+ start250=stamp;frames250=0;
+}
+function tick(stamp){requestAnimationFrame(tick);sample250(stamp);if(vessel190?.land190){vessel190.land190=false;board190()}let dt=Math.min(.06,clock.getDelta());if(kit211(dt))return;now+=dt;effects205(dt);tick206(dt);reset175();for(const [o,f] of witnesses180)if(now>=f.until||o.dead179||o.fall||o.stagger||!f.p.visible)end180(o,f);
 transitTick200(dt);let p=inside159[active]?hall159.players[active]:drive?current187:people[active],v=p.position,x=vx+Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft)),y=vy+Number(!!(keys.KeyS||keys.ArrowDown))-Number(!!(keys.KeyW||keys.ArrowUp)),moving=ride171||boarding187?false:travel(p,x,y,hypot(x,y),dt);
 if(inside159[active]){hall159.frame(dt,p,moving);return}
 if(ride171){let h=ride171;if(h.med){h.p.position.x+=(84-h.p.position.x)*Math.min(1,dt*9);h.p.position.z+=(-50.41-h.p.position.z)*Math.min(1,dt*9)}if(!h.med||open193===0)h.t=Math.min(1,h.t+dt);h.p.position.y=h.from+(h.to-h.from)*(.5-.5*cos(h.t*pi));camera(dt,p,false);if(h.t===1){if(h.med)sound150.event("diner",v);ride171=null}}
@@ -7141,7 +7157,19 @@ const ray=new T.Mesh(cube,new T.MeshBasicMaterial({color:0xffe799})),flash=new T
 s.add(ray,flash);ray.visible=flash.visible=false;
 const armed=()=>chosen[active]>=0&&!drive&&!inside159[active]&&!on200[active]&&!boarding187&&!ride171&&!swim190(people[active].position)&&!people[active].sit184&&!people[active].bench173;
 const maxRange=14, aimHeight=1.19;
-const assistRadius=.24, releaseRadius=.34;
+const assistRadius=.17;
+let originX250=0,originY250=0,radius250=1,thumb250=0;
+let pressure250=0,push250=0,used250=false,cool250=0;
+let dirX250=0,dirY250=0,velX250=0,velY250=0;
+function clear250(){
+ pressure250=push250=cool250=velX250=velY250=0;
+ used250=false;
+}
+function place250(actor,cam){
+ actor.getWorldPosition(projectedTarget);
+ projectedTarget.y+=aimHeight;projectedTarget.project(cam);
+ return Math.abs(projectedTarget.x)<.995&&Math.abs(projectedTarget.y)<.99&&Math.abs(projectedTarget.z)<=1;
+}
 let aimPointer=null, firePointer=null, aiming=false;
 let stickX=0, stickY=0, pitch231=0, bend216=0;
 let locked=null, targets=[], nextTargetScan=0;
@@ -7204,37 +7232,54 @@ function updateAim(dt=0, forceScan=false){
  const camera=lens202();
  if(forceScan||now>=nextTargetScan)scanTargets(player,camera);
 
- // A centered stick rests at the current aim. Dragging moves it at a rate
- // based on the stick deflection, with a smaller response near the center.
- const steering=stickX!==0||stickY!==0;
  const shortEdge=Math.min(innerWidth,innerHeight);
  const scaleX=innerWidth/shortEdge,scaleY=innerHeight/shortEdge;
- cursor.x=clamp(cursor.x+stickX*3.2*dt/scaleX,-.95,.95);
- cursor.y=clamp(cursor.y+stickY*3.2*dt/scaleY,-.93,.93);
-
- let nearest=null,nearestGap=assistRadius,currentGap=Infinity;
- for(const actor of targets){
-  if(!targetable(actor))continue;
-  actor.getWorldPosition(projectedTarget);
-  projectedTarget.y+=aimHeight;
-  projectedTarget.project(camera);
-  if(Math.abs(projectedTarget.x)>.995||Math.abs(projectedTarget.y)>.99||Math.abs(projectedTarget.z)>1)continue;
-  const gap=hypot((projectedTarget.x-cursor.x)*scaleX,(projectedTarget.y-cursor.y)*scaleY);
-  if(actor===locked)currentGap=gap;
-  if(gap<nearestGap){nearest=actor;nearestGap=gap}
+ if(locked&&(!targets.includes(locked)||!targetable(locked)||!place250(locked,camera))){
+  locked=null;push250=0;cool250=now+.24;
  }
- const follow=currentGap<Infinity&&(!steering||(
-  currentGap<=releaseRadius&&(!nearest||nearest===locked||currentGap<=nearestGap+.055)
- ));
- if(!follow)locked=nearest;
-
+ if(pressure250<.28){used250=false;push250=0}
  if(locked){
-  locked.getWorldPosition(point230);
-  point230.y+=aimHeight;
-  if(!steering){
-   projectedTarget.copy(point230).project(camera);
-   cursor.set(projectedTarget.x,projectedTarget.y);
+  cursor.copy(projectedTarget);
+  velX250=velY250=0;
+  // One directional selection per deliberate push. Small corrections keep the current selection.
+  if(!used250&&pressure250>=.76){
+   const nx=stickX/(hypot(stickX,stickY)||1),ny=stickY/(hypot(stickX,stickY)||1);
+   if(!push250||dirX250*nx+dirY250*ny<.87){push250=0;dirX250=nx;dirY250=ny}
+   push250+=dt;
+   if(push250>=.20){
+    let best=null,score=Infinity;
+    for(const actor of targets){
+     if(actor===locked||!targetable(actor)||!place250(actor,camera))continue;
+     const x=(projectedTarget.x-cursor.x)*scaleX,y=(projectedTarget.y-cursor.y)*scaleY;
+     const d=hypot(x,y),along=x*nx+y*ny;
+     if(d<.045||d>1.1||along<.79*d)continue;
+     const rank=d+1.6*Math.abs(x*ny-y*nx);
+     if(rank<score){score=rank;best=actor}
+    }
+    if(best){locked=best;used250=true;push250=0}
+    else if(push250>=.38){locked=null;cool250=now+.18}
+   }
+  }else push250=0;
+ }
+ if(!locked){
+  const blend=1-Math.exp(-dt*15);
+  if(!stickX&&!stickY){velX250=velY250=0}
+  else{velX250+=(stickX-velX250)*blend;velY250+=(stickY-velY250)*blend}
+  cursor.x=clamp(cursor.x+velX250*1.5*dt/scaleX,-.95,.95);
+  cursor.y=clamp(cursor.y+velY250*1.18*dt/scaleY,-.93,.93);
+  if(now>=cool250){
+   let gap=assistRadius;
+   for(const actor of targets){
+    if(!targetable(actor)||!place250(actor,camera))continue;
+    const d=hypot((projectedTarget.x-cursor.x)*scaleX,(projectedTarget.y-cursor.y)*scaleY);
+    if(d<gap){gap=d;locked=actor}
+   }
+   if(locked){used250=pressure250>.28;push250=0}
   }
+ }
+ if(locked){
+  locked.getWorldPosition(point230);point230.y+=aimHeight;
+  projectedTarget.copy(point230).project(camera);cursor.copy(projectedTarget);
  }else{
   aimRay.setFromCamera(cursor,camera);
   aimRay.ray.at(camera.position.distanceTo(player.position)+7,point230);
@@ -7246,20 +7291,26 @@ function updateAim(dt=0, forceScan=false){
 
 function steer215(e){
  if(aimPointer!==e.pointerId)return;
- const rect=punch174.getBoundingClientRect();
- const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
- const radius=rect.width/2,distance=hypot(x,y);
+ const x=e.clientX-originX250,y=e.clientY-originY250;
+ const radius=radius250,distance=hypot(x,y);
  const nx=x/(distance||1),ny=y/(distance||1);
- const strength=clamp((distance/radius-.16)/.84,0,1)**1.5;
+ pressure250=clamp(distance/radius,0,1);
+ const strength=clamp((pressure250-.23)/.77,0,1)**1.85;
+ if(pressure250<.28){used250=false;push250=0}
+ if(pressure250<.76)push250=0;
  stickX=nx*strength;
  stickY=-ny*strength;
  const thumb=punch174.firstElementChild;
- const travel=Math.min(distance,radius-thumb.offsetWidth/2);
+ const travel=Math.min(distance,radius-thumb250);
  thumb.style.transform='translate('+nx*travel+'px,'+ny*travel+'px)';
 }
 
 function holdAim(e){
  if(aimPointer!==null||mode||!armed())return;
+ clear250();
+ originX250=e.clientX;originY250=e.clientY;
+ radius250=Math.max(44,punch174.getBoundingClientRect().width/2);
+ thumb250=punch174.firstElementChild.offsetWidth/2;
  aimPointer=e.pointerId;
  punch174.setPointerCapture(aimPointer);
  steer215(e);
@@ -7270,7 +7321,7 @@ function releaseAim(){
  const pointer=aimPointer;
  aimPointer=null;
  if(pointer!==null&&punch174.hasPointerCapture(pointer))punch174.releasePointerCapture(pointer);
- stickX=stickY=0;
+ stickX=stickY=0;clear250();
  cursor.set(0,0);
  locked=null;
  targets=[];
@@ -7405,7 +7456,7 @@ function frame(dt){
  if(last!==k||owner!==active){if(!shot||shot.start<now-.08){until=0;shot=null;}
  if(weapon){s.remove(weapon);weapon.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}});weapon=null}
  last=k;owner=active;let el=$('punch174');el.classList.toggle('aim215',k>=0);el.innerHTML=k<0?'👊':'<span style="display:grid;place-items:center"><i style="display:block;width:25px;height:25px;border:2px solid currentColor;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,linear-gradient(currentColor,currentColor) center/100% 2px no-repeat"></i></span>';el.setAttribute('aria-label',k<0?'Golpear':'Apuntado asistido');
- el.title=k<0?'Golpear':'Mantén y arrastra la mira hacia otro objetivo';
+ el.title=k<0?'Golpear':'Empuja con firmeza para cambiar de objetivo y vuelve al centro para elegir otro';
  if(k>=0){weapon=build(k);s.add(weapon);weapon.scale.setScalar([.15,.15,.148,.152,.175][k]);weapon.children[0].position.set(k===3?.87:.46,k===3?.22:.51,0)}
  }
  ray.visible=flash.visible=false;
